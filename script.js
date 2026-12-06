@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ─── SMOOTH SCROLL REVEAL ANIMATIONS ─────────────────── */
   const revealElements = document.querySelectorAll(
-    '.sec-hdr, .card, .gallery-card, .gallery-item, .contact-info, .contact-form-wrap, .join-panel, .hero-content, .hero-event-card, .event-flip-card'
+    '.sec-hdr, .card, .gallery-card, .gallery-item, .contact-info, .contact-form-wrap, .join-panel, .hero-content, .hero-event-card, .event-flip-card, .next-card'
   );
 
   revealElements.forEach(el => el.classList.add('reveal'));
@@ -164,6 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ─── EXPANDABLE EVENT CARDS ────────────────────────────── */
+  const eventCardControllers = [];
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   function initExpandableCard({
     cardId,
     toggleBtnId,
@@ -197,11 +200,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    const controller = { setExpanded, isExpanded: () => card.classList.contains('is-expanded') };
+
     toggleBtn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const isExpanded = card.classList.contains('is-expanded');
-      setExpanded(!isExpanded);
+      const expand = !controller.isExpanded();
+      setExpanded(expand);
+      if (expand) {
+        // scroll so the "Show Less" button sits under the navbar, details below it
+        requestAnimationFrame(() => {
+          toggleBtn.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        });
+      }
     });
 
     if (bottomCollapseBtn) {
@@ -216,7 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    return { setExpanded, isExpanded: () => card.classList.contains('is-expanded') };
+    eventCardControllers.push(controller);
+    return controller;
   }
 
   // 0. Event 3 Card (Netflix N Build)
@@ -251,6 +263,35 @@ document.addEventListener('DOMContentLoaded', () => {
     defaultText: 'About Event',
     expandedText: 'Show Less'
   });
+
+  // Closed cards on the same row get the same height: each card's text block
+  // is stretched to the row's tallest one. An opened card grows on its own.
+  const eventBodies = Array.from(document.querySelectorAll('.events-grid > .event-card > .event-body'));
+  const evenEventCards = () => {
+    eventBodies.forEach(body => { body.style.minHeight = ''; });
+    const rows = new Map();
+    eventBodies.forEach(body => {
+      const top = body.parentElement.offsetTop;
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push(body);
+    });
+    rows.forEach(row => {
+      if (row.length < 2) return;
+      const tallest = Math.max(...row.map(body => body.offsetHeight));
+      row.forEach(body => { body.style.minHeight = tallest + 'px'; });
+    });
+  };
+  if (eventBodies.length) {
+    let evenFrame = 0;
+    const scheduleEven = () => {
+      cancelAnimationFrame(evenFrame);
+      evenFrame = requestAnimationFrame(evenEventCards);
+    };
+    evenEventCards();
+    window.addEventListener('resize', scheduleEven);
+    window.addEventListener('load', scheduleEven);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleEven);
+  }
 
   // Prevent external links & buttons from bubbling to card expansion or modal
   const cardExternalLinks = document.querySelectorAll(
@@ -533,7 +574,7 @@ document.addEventListener('DOMContentLoaded', () => {
     event3ImgWrap.addEventListener('click', (e) => {
       e.preventDefault();
       openSinglePosterLightbox(
-        'images/event3/poster.jpg',
+        'images/event3/poster.webp',
         'Netflix N Build: The AWS Architecture Behind Every Binge',
         'Netflix N Build',
         'Architecture Deep Dive'
@@ -546,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const img = upcomingEventImgWrap.querySelector('img');
       openSinglePosterLightbox(
-        img ? img.src : 'images/aws_certification_roadmap_image.jpeg',
+        img ? img.src : 'images/aws_certification_roadmap_image.webp',
         'AWS Certification: Your Roadmap to the Golden Jacket',
         'AWS Certification Roadmap',
         'Workshop'
@@ -559,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const img = pastEventImgWrap.querySelector('img');
       openSinglePosterLightbox(
-        img ? img.src : 'images/event1/cover.png',
+        img ? img.src : 'images/event1/cover.webp',
         'Session 1: Cloud Ignite Inauguration',
         'Session 1: Cloud Ignite',
         'Inaugural Launch'
@@ -575,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = btn.closest('.event-card');
       if (card && card.id === 'event3Card') {
         openSinglePosterLightbox(
-          'images/event3/poster.jpg',
+          'images/event3/poster.webp',
           'Netflix N Build: The AWS Architecture Behind Every Binge',
           'Netflix N Build',
           'Architecture Deep Dive'
@@ -618,8 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } else {
       if (e.key === 'Escape') {
-        if (upcomingCardController && upcomingCardController.isExpanded()) upcomingCardController.setExpanded(false);
-        if (pastCardController && pastCardController.isExpanded()) pastCardController.setExpanded(false);
+        eventCardControllers.forEach(c => c.setExpanded(false));
       }
     }
   });
@@ -647,3 +687,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+/* ─── DRAFT PLACEHOLDER BADGE ─────────────────────────────────
+   Every unfinished bit of copy is wrapped in <span class="ph">,
+   and sample text that must be replaced before publishing carries
+   data-sample. While any are left (outside hidden sections), a
+   badge shows how many; click it to jump to the next one. Once the
+   last one is gone, the badge never appears. */
+document.addEventListener('DOMContentLoaded', () => {
+  const placeholders = Array.from(document.querySelectorAll('.ph, [data-sample]'))
+    .filter(el => !el.closest('[hidden]'));
+  if (placeholders.length === 0) return;
+
+  const badge = document.createElement('button');
+  badge.type = 'button';
+  badge.className = 'ph-badge';
+  badge.textContent = `Draft: ${placeholders.length} placeholders left`;
+  document.body.appendChild(badge);
+
+  let next = 0;
+  badge.addEventListener('click', () => {
+    const el = placeholders[next];
+    next = (next + 1) % placeholders.length;
+    const details = el.closest('details');
+    if (details) details.open = true;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('ph--flash');
+    void el.offsetWidth;
+    el.classList.add('ph--flash');
+  });
+});

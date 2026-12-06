@@ -20,21 +20,20 @@
   <meta property="og:description"
     content="LJIET's official cloud computing club — hands-on labs, AWS certification study groups, DevOps bootcamps, and serverless hackathons.">
   <meta property="og:url" content="https://ljawswebsite.github.io/">
-  <meta property="og:image" content="https://ljawswebsite.github.io/images/AWS_LJIET_LOGO.jpeg">
-  <meta property="og:image:secure_url"
-    content="https://ljawswebsite.github.io/images/AWS_LJIET_LOGO.jpeg">
+  <meta property="og:image" content="https://ljawswebsite.github.io/images/og-banner.jpg">
+  <meta property="og:image:secure_url" content="https://ljawswebsite.github.io/images/og-banner.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1254">
-  <meta property="og:image:height" content="1254">
-  <meta property="og:image:alt" content="AWS Student Builder Group LJIET Chapter Logo">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Students at Cloud Ignite, the launch session of AWS Student Builder Group LJIET">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AWS Student Builder Group | LJIET Chapter">
   <meta name="twitter:description"
     content="LJIET's official cloud computing club — hands-on labs, AWS certification study groups, DevOps bootcamps, and serverless hackathons.">
-  <meta name="twitter:image" content="https://ljawswebsite.github.io/images/AWS_LJIET_LOGO.jpeg">
-  <meta name="twitter:image:alt" content="AWS Student Builder Group LJIET Chapter Logo">
+  <meta name="twitter:image" content="https://ljawswebsite.github.io/images/og-banner.jpg">
+  <meta name="twitter:image:alt" content="Students at Cloud Ignite, the launch session of AWS Student Builder Group LJIET">
 
   <!-- Favicon (Google Search requires a multiple of 48px square: 48x48, 96x96, 192x192) -->
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -245,14 +244,17 @@
       </a>
 
       <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
+        <a href="#about">About</a>
         <a href="#events">Events</a>
+        <a href="#speakers">Speakers</a>
         <a href="#gallery">Gallery</a>
         <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <div class="nav-cta">
-        <a class="btn btn-primary" href="#join">Join Now</a>
+        <a class="btn btn-primary" href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/"
+          target="_blank" rel="noopener noreferrer">Join on Meetup</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
           <svg class="hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -267,128 +269,186 @@
 
   <main>
     <!-- ── HERO ──────────────────────────────────────────────── -->
-    <section class="hero" id="home" aria-label="Hero">
+    <section class="hero hero--photo" id="home" aria-label="Hero">
+      <picture class="hero-bg" aria-hidden="true">
+        <source media="(max-width: 900px)" srcset="images/hero-crowd-900.webp">
+        <img src="images/hero-crowd.webp" alt="" width="1920" height="1079" fetchpriority="high" decoding="async">
+      </picture>
       <div class="container">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <h1>Build on the cloud. Learn by doing.</h1>
-            <p class="lead">LJIET's official cloud computing club — running hands-on lab sessions, AWS certification
-              tracks, DevOps bootcamps, and serverless hackathons to turn student curiosity into production-ready cloud
-              systems.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#join">
-                Join the Community
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a class="btn btn-outline" href="#events">Explore Events</a>
-            </div>
-
-            <div class="hero-stats-wrap">
-              <div class="hero-stats-grid">
-                <!-- Stat 1: 700+ Members on Meetup -->
-                <a class="hero-stat-card hero-stat-card--interactive"
-                  href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology" target="_blank"
-                  rel="noopener noreferrer" aria-label="700+ Members on Meetup, open official Meetup group">
-                  <div class="hero-stat-top">
-                    <span class="hero-stat-icon hero-stat-icon--meetup" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                      </svg>
-                    </span>
-                    <span class="hero-stat-pill">Meetup
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17L17 7M17 7H7M17 7V17" />
-                      </svg>
-                    </span>
-                  </div>
-                  <div class="hero-stat-value">700+</div>
-                  <div class="hero-stat-label">Members on Meetup</div>
-                </a>
-
-                <!-- Stat 2: 100+ Student Builders -->
-                <div class="hero-stat-card">
-                  <div class="hero-stat-top">
-                    <span class="hero-stat-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
-                      </svg>
-                    </span>
-                    <span class="hero-stat-pill">Builders</span>
-                  </div>
-                  <div class="hero-stat-value">100+</div>
-                  <div class="hero-stat-label">Student Builders</div>
-                </div>
-
-                <!-- Stat 3: 3 Flagship Events -->
-                <a class="hero-stat-card hero-stat-card--interactive" href="#events"
-                  aria-label="3 Flagship Events, view events section">
-                  <div class="hero-stat-top">
-                    <span class="hero-stat-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                    </span>
-                    <span class="hero-stat-pill">Sessions
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </span>
-                  </div>
-                  <div class="hero-stat-value">3</div>
-                  <div class="hero-stat-label">Flagship Events</div>
-                </a>
-
-                <!-- Stat 4: AWS Academy Partner -->
-                <div class="hero-stat-card hero-stat-card--partner">
-                  <div class="hero-stat-top">
-                    <span class="hero-stat-icon hero-stat-icon--partner" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polygon
-                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                      </svg>
-                    </span>
-                    <span class="hero-stat-pill hero-stat-pill--accent">Official</span>
-                  </div>
-                  <div class="hero-stat-value hero-stat-value--text">AWS SBG</div>
-                  <div class="hero-stat-label">Partner Club</div>
-                </div>
-              </div>
-            </div>
+        <div class="hero-content">
+          <span class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            AWS Student Builder Group &middot; LJIET Chapter
+          </span>
+          <h1>Learn cloud from the people who <span class="hl">build it.</span></h1>
+          <p class="lead">LJIET's AWS student community. Talks from AWS architects and industry engineers, a clear path
+            to AWS certification, and hands-on labs, run by students for students.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/"
+              target="_blank" rel="noopener noreferrer">
+              Join on Meetup
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-outline-invert" href="#events">See our sessions</a>
           </div>
         </div>
+
+        <dl class="hero-stats">
+          <div class="hero-stat">
+            <dt>Members on Meetup</dt>
+            <dd>700+</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Student builders</dt>
+            <dd>100+</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Sessions since Sep 2026</dt>
+            <dd>3</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Industry speakers</dt>
+            <dd>5</dd>
+          </div>
+        </dl>
+        <p class="hero-caption">Cloud Ignite, our launch session &middot; 28 September 2026</p>
       </div>
     </section>
 
+    <!-- ── NEXT SESSION ─────────────────────────────────────────
+         Hidden for now. To show it: fill in the card and delete the word
+         "hidden" from the <section> tag below. -->
+    <section class="next-wrap" id="next" aria-label="Next session" hidden>
+      <div class="container">
+        <article class="next-card">
+          <div class="next-badge">
+            <span class="next-badge-dot" aria-hidden="true"></span>
+            Next session
+          </div>
+          <div class="next-main">
+            <h2 class="next-title"><span class="ph">Session title</span></h2>
+            <ul class="next-meta">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span class="ph">Date &amp; time (IST)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span class="ph">Venue or "Online"</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span class="ph">Speaker, role, company</span>
+              </li>
+            </ul>
+          </div>
+          <a class="btn btn-primary next-cta"
+            href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/" target="_blank"
+            rel="noopener noreferrer">
+            RSVP on Meetup
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── ABOUT / WHY JOIN ─────────────────────────────────────── -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-hdr">
+          <span class="kicker">Why join</span>
+          <h2>What you get as a member.</h2>
+          <p>We're an official AWS Student Builder Group at LJ Institute of Engineering &amp; Technology, Ahmedabad.
+            Every session is built around one question: what will you be able to do afterwards?</p>
+        </div>
+        <div class="why-grid">
+          <article class="card why-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+            </div>
+            <h3>Talks from people in the industry</h3>
+            <p>So far: an AWS Solutions Architect on Netflix's architecture and a JPMorganChase AI engineer on AWS
+              certification. Real systems, live Q&amp;A.</p>
+          </article>
+          <article class="card why-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </div>
+            <h3>A clear path to certification</h3>
+            <p>From Cloud Practitioner to the AWS Golden Jacket: which exam to take first, how to prepare, and tips
+              from people who've passed them.</p>
+          </article>
+          <article class="card why-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>Hands-on building</h3>
+            <p>Labs where you deploy real things on AWS instead of only watching slides, and projects you can talk
+              about in interviews.</p>
+          </article>
+          <article class="card why-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>A community that shows up</h3>
+            <p>700+ members on Meetup. Find study partners, project teammates, and seniors who have already been
+              where you are.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- ── EVENTS ──────────────────────────────────────────────── -->
     <section class="section" id="events">
       <div class="container">
         <div class="sec-hdr">
-          <span class="kicker">Events</span>
-          <h2>Workshops &amp; community sessions.</h2>
-          <p style="margin-top: 0.75rem; color: var(--muted); font-size: 1.05rem;">Hands-on cloud architecture sessions,
-            certification tracks, and tech speaker series.</p>
+          <span class="kicker">Past sessions</span>
+          <h2>What we've run so far.</h2>
+          <p>Three sessions in our first five weeks: one on campus, two online.</p>
         </div>
         <div class="events-grid">
           <!-- ── CARD: COMPLETED EVENT (Netflix N Build) ─────────────── -->
           <article class="card event-card premium-event-card past-event-card" id="event3Card">
             <div class="event-img" id="event3ImgWrap" title="Click to view full poster" style="cursor: pointer;">
-              <img class="img-event" src="images/event3/poster.jpg"
+              <img class="img-event" src="images/event3/poster.webp"
                 alt="Netflix N Build: The AWS Architecture Behind Every Binge event cover" width="400" height="300"
                 loading="lazy" style="object-fit: cover; object-position: left center;">
               <button type="button" class="maximize-btn" aria-label="View poster full screen">
@@ -407,9 +467,8 @@
               </div>
               <h3>Netflix N Build: The AWS Architecture Behind Every Binge</h3>
               <p class="efc-desc">
-                AWS Student Builder Group successfully concluded Netflix N Build: The AWS Architecture Behind Every
-                Binge. A deep dive into Netflix's architecture and how AWS powers a seamless binge experience for
-                millions worldwide.
+                How does Netflix stream to millions without buffering? AWS Solutions Architect Vaibhav Kaushik took
+                apart the architecture behind every binge: CDN edge caching, auto scaling and microservices.
               </p>
 
               <div class="efc-front-actions">
@@ -459,9 +518,8 @@
                         style="background: #E2E8F0; color: #475569; font-weight: 700; font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-family: var(--font-mono); text-transform: uppercase;">Completed</span>
                     </div>
                     <p class="efc-back-desc">
-                      AWS Student Builder Group successfully concluded Netflix N Build: The AWS Architecture Behind
-                      Every Binge. An exclusive session dissecting high-scale distributed systems, edge streaming, and
-                      resilient cloud architecture.
+                      A session dissecting high-scale distributed systems, edge streaming and resilient cloud
+                      architecture, using Netflix as the case study.
                     </p>
                   </div>
 
@@ -508,17 +566,18 @@
 
                   <!-- Speaker LinkedIn Link -->
                   <div class="hec-speaker-linkedin-block">
+                    <div class="hec-section-kicker">SPEAKER</div>
                     <a class="hec-linkedin-btn-card" href="https://www.linkedin.com/in/vaibhav-kaushik-4824161a0/"
-                      target="_blank" rel="noopener noreferrer" title="View Vaibhav Kaushik on LinkedIn">
+                      target="_blank" rel="noopener noreferrer" title="View Vaibhav Kaushik on LinkedIn" aria-label="Vaibhav Kaushik on LinkedIn">
                       <svg class="linkedin-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                           d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                       </svg>
-                      <span class="linkedin-btn-label">LinkedIn &rarr; Vaibhav Kaushik</span>
+                      <span class="linkedin-btn-label">Vaibhav Kaushik</span>
                     </a>
                   </div>
 
-                  <div style="margin-bottom: 12px;">
+                  <div class="efc-gallery-link">
                     <a href="#gallery" class="btn btn-outline" onclick="openAlbum('event3');"
                       style="width: 100%; justify-content: center; font-size: 0.88rem; padding: 9px 16px;">
                       View Event Gallery
@@ -529,38 +588,6 @@
                     </a>
                   </div>
 
-                  <div class="hec-back-summary-bar efc-summary-bar">
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      <span>31 October 2026</span>
-                    </div>
-                    <span class="hec-summary-sep" aria-hidden="true">|</span>
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      <span>4:30 &ndash; 6:00 PM IST</span>
-                    </div>
-                    <span class="hec-summary-sep" aria-hidden="true">|</span>
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="2" y1="12" x2="22" y2="12" />
-                        <path
-                          d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                      </svg>
-                      <span>Online Event</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -569,7 +596,7 @@
           <!-- ── CARD 1: COMPLETED EVENT (AWS Certification) ────────── -->
           <article class="card event-card premium-event-card past-event-card" id="upcomingEventCard">
             <div class="event-img" id="upcomingEventImgWrap" title="Click to view full poster" style="cursor: pointer;">
-              <img class="img-event" src="images/aws_certification_roadmap_image.jpeg"
+              <img class="img-event" src="images/aws_certification_roadmap_image.webp"
                 alt="AWS Certification: Your Roadmap to the Golden Jacket event poster" width="400" height="300"
                 loading="lazy" style="object-fit: cover; object-position: center top;">
               <button type="button" class="maximize-btn" aria-label="View poster full screen">
@@ -588,8 +615,8 @@
               </div>
               <h3>AWS Certification: Your Roadmap to the Golden Jacket</h3>
               <p class="efc-desc">
-                AWS Student Builder Group successfully concluded AWS Certification: Your Roadmap to the Golden Jacket.
-                Hands-on AWS certification roadmap, preparation strategies, and career growth.
+                Which AWS certification should you take first, and how do you prepare? Ankit Haseeja (Senior AI
+                Engineer, JPMorganChase) walked through the whole roadmap to the Golden Jacket.
               </p>
 
               <div class="efc-front-actions">
@@ -639,9 +666,8 @@
                         style="background: #E2E8F0; color: #475569; font-weight: 700; font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-family: var(--font-mono); text-transform: uppercase;">Completed</span>
                     </div>
                     <p class="efc-back-desc">
-                      AWS Student Builder Group successfully concluded AWS Certification: Your Roadmap to the Golden
-                      Jacket. Thank you to everyone who joined us for live AWS certification guidance and interactive
-                      Q&amp;A.
+                      Live AWS certification guidance: which exams exist, in what order to take them, how to prepare,
+                      and what they do for your career.
                     </p>
                   </div>
 
@@ -688,17 +714,18 @@
 
                   <!-- Speaker LinkedIn Link Only (No Image, No Speaker Details) -->
                   <div class="hec-speaker-linkedin-block">
+                    <div class="hec-section-kicker">SPEAKER</div>
                     <a class="hec-linkedin-btn-card" href="https://www.linkedin.com/in/ankithaseeja/" target="_blank"
-                      rel="noopener noreferrer" title="View Ankit Haseeja on LinkedIn">
+                      rel="noopener noreferrer" title="View Ankit Haseeja on LinkedIn" aria-label="Ankit Haseeja on LinkedIn">
                       <svg class="linkedin-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                           d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                       </svg>
-                      <span class="linkedin-btn-label">LinkedIn &rarr; Ankit Haseeja</span>
+                      <span class="linkedin-btn-label">Ankit Haseeja</span>
                     </a>
                   </div>
 
-                  <div style="margin-bottom: 12px;">
+                  <div class="efc-gallery-link">
                     <a href="#gallery" class="btn btn-outline" onclick="openAlbum('event2');"
                       style="width: 100%; justify-content: center; font-size: 0.88rem; padding: 9px 16px;">
                       View Event Gallery
@@ -709,38 +736,6 @@
                     </a>
                   </div>
 
-                  <div class="hec-back-summary-bar efc-summary-bar">
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      <span>10 October 2026</span>
-                    </div>
-                    <span class="hec-summary-sep" aria-hidden="true">|</span>
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      <span>4:00 &ndash; 6:00 PM IST</span>
-                    </div>
-                    <span class="hec-summary-sep" aria-hidden="true">|</span>
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="2" y1="12" x2="22" y2="12" />
-                        <path
-                          d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                      </svg>
-                      <span>Online Event</span>
-                    </div>
-                  </div>
 
                   <!-- <div class="efc-expanded-footer">
                     <button type="button" class="btn btn-outline efc-collapse-btn" aria-controls="upcomingExpandedDetails">
@@ -758,7 +753,7 @@
           <!-- ── CARD 2: COMPLETED EVENT (Cloud Ignite) ─────────────── -->
           <article class="card event-card premium-event-card past-event-card" id="pastEventCard">
             <div class="event-img" id="pastEventImgWrap" style="cursor: pointer;" title="Click to view full image">
-              <img class="img-event" src="images/event1/cover.png"
+              <img class="img-event" src="images/event1/cover.webp"
                 alt="AWS Student Builder Group Cloud Ignite Inauguration" width="400" height="300" loading="lazy"
                 style="object-fit: cover;">
               <button type="button" class="maximize-btn" aria-label="View full screen">
@@ -775,10 +770,10 @@
                   style="background: #E2E8F0; color: #475569; font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Completed</span>
                 <span class="hec-date">Monday, 28th September 2026</span>
               </div>
-              <h3>Session 1: Cloud Ignite</h3>
+              <h3>Cloud Ignite: The Inaugural Launch of AWS SBG</h3>
               <p class="efc-desc">
-                AWS Student Builder Group successfully concluded Session 1: Cloud Ignite. Hands-on AWS cloud
-                fundamentals, architecture basics, and interactive student labs.
+                Our launch session on campus: hands-on AWS cloud fundamentals and architecture basics, with Nilesh
+                Vaghela, Dimple Vaghela and Manthan Tripathi.
               </p>
 
               <div class="efc-front-actions">
@@ -804,7 +799,7 @@
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
-                  </svg>2:30 &ndash; 4:30 PM</span>
+                  </svg>2:30 &ndash; 4:30 PM IST</span>
                 <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z" />
@@ -826,46 +821,67 @@
                         style="background: #E2E8F0; color: #475569; font-weight: 700; font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-family: var(--font-mono); text-transform: uppercase;">Completed</span>
                     </div>
                     <p class="efc-back-desc">
-                      AWS Student Builder Group successfully concluded Session 1: Cloud Ignite. Thank you to everyone
-                      who joined us for live AWS cloud fundamentals and hands-on guidance.
+                      The first AWS Student Builder Group session at LJIET: live AWS cloud fundamentals and hands-on
+                      guidance.
                     </p>
                   </div>
 
-                  <div class="speakers-section" style="margin-top: 4px; margin-bottom: 12px;">
-                    <div class="speakers-title"
-                      style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin-bottom: 8px;">
-                      Speakers</div>
-                    <div class="speakers-grid" style="display: grid; gap: 8px;">
-                      <a class="speaker-box" href="https://www.linkedin.com/in/nilesh-vaghela/?skipRedirect=true"
-                        target="_blank" rel="noopener noreferrer" title="Nilesh Vaghela on LinkedIn">
-                        <span class="speaker-name">Nilesh Vaghela</span>
-                        <svg class="speaker-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path
-                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  <div class="uec-topics-section">
+                    <div class="hec-section-kicker">WHAT WAS COVERED</div>
+                    <ul class="hec-topics-list uec-topics-list">
+                      <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
                         </svg>
-                      </a>
-
-                      <a class="speaker-box" href="https://www.linkedin.com/in/dimple-vaghela-ba45447b/" target="_blank"
-                        rel="noopener noreferrer" title="Dimple Vaghela on LinkedIn">
-                        <span class="speaker-name">Dimple Vaghela</span>
-                        <svg class="speaker-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path
-                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        <span>AWS cloud fundamentals</span>
+                      </li>
+                      <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
                         </svg>
-                      </a>
-
-                      <a class="speaker-box" href="https://www.linkedin.com/in/manthan340/" target="_blank"
-                        rel="noopener noreferrer" title="Manthan Tripathi on LinkedIn">
-                        <span class="speaker-name">Manthan Tripathi</span>
-                        <svg class="speaker-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path
-                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        <span>Cloud architecture basics</span>
+                      </li>
+                      <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
                         </svg>
-                      </a>
-                    </div>
+                        <span>Interactive student labs</span>
+                      </li>
+                    </ul>
                   </div>
 
-                  <div style="margin-bottom: 12px;">
+                  <div class="hec-speaker-linkedin-block">
+                    <div class="hec-section-kicker">SPEAKERS</div>
+                    <a class="hec-linkedin-btn-card" href="https://www.linkedin.com/in/nilesh-vaghela/"
+                      target="_blank" rel="noopener noreferrer" title="View Nilesh Vaghela on LinkedIn" aria-label="Nilesh Vaghela on LinkedIn">
+                      <svg class="linkedin-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                      </svg>
+                      <span class="linkedin-btn-label">Nilesh Vaghela</span>
+                    </a>
+                    <a class="hec-linkedin-btn-card" href="https://www.linkedin.com/in/dimple-vaghela-ba45447b/"
+                      target="_blank" rel="noopener noreferrer" title="View Dimple Vaghela on LinkedIn" aria-label="Dimple Vaghela on LinkedIn">
+                      <svg class="linkedin-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                      </svg>
+                      <span class="linkedin-btn-label">Dimple Vaghela</span>
+                    </a>
+                    <a class="hec-linkedin-btn-card" href="https://www.linkedin.com/in/manthan340/"
+                      target="_blank" rel="noopener noreferrer" title="View Manthan Tripathi on LinkedIn" aria-label="Manthan Tripathi on LinkedIn">
+                      <svg class="linkedin-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                      </svg>
+                      <span class="linkedin-btn-label">Manthan Tripathi</span>
+                    </a>
+                  </div>
+
+                  <div class="efc-gallery-link">
                     <a href="#gallery" class="btn btn-outline" onclick="openAlbum('event1');"
                       style="width: 100%; justify-content: center; font-size: 0.88rem; padding: 9px 16px;">
                       View Event Gallery
@@ -876,36 +892,6 @@
                     </a>
                   </div>
 
-                  <div class="hec-back-summary-bar efc-summary-bar">
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      <span>28 Sep 2026</span>
-                    </div>
-                    <span class="hec-summary-sep" aria-hidden="true">|</span>
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      <span>2:30 &ndash; 4:30 PM</span>
-                    </div>
-                    <span class="hec-summary-sep" aria-hidden="true">|</span>
-                    <div class="hec-summary-point">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                      <span>Architecture Auditorium</span>
-                    </div>
-                  </div>
 
                   <!-- <div class="efc-expanded-footer">
                     <button type="button" class="btn btn-outline efc-collapse-btn" aria-controls="pastExpandedDetails">
@@ -923,14 +909,100 @@
       </div>
     </section>
 
+    <!-- ── SPEAKERS ─────────────────────────────────────────────── -->
+    <section class="section" id="speakers">
+      <div class="container">
+        <div class="sec-hdr">
+          <span class="kicker">Speakers</span>
+          <h2>Who has spoken at our sessions.</h2>
+          <p>Engineers and architects who give their evenings to help LJIET students get into cloud.</p>
+        </div>
+        <div class="speakers-wall">
+          <a class="card speaker-card" href="https://www.linkedin.com/in/vaibhav-kaushik-4824161a0/" target="_blank"
+            rel="noopener noreferrer">
+            <img class="speaker-photo" src="images/speakers/vaibhav-kaushik.webp" alt="Vaibhav Kaushik" width="400"
+              height="400" loading="lazy" decoding="async">
+            <h3>Vaibhav Kaushik</h3>
+            <p class="speaker-role">AWS Solutions Architect</p>
+            <p class="speaker-note">AWS Golden Jacket &middot; 13&times; AWS Certified</p>
+            <span class="speaker-session">Netflix N Build</span>
+          </a>
+          <a class="card speaker-card" href="https://www.linkedin.com/in/ankithaseeja/" target="_blank"
+            rel="noopener noreferrer">
+            <img class="speaker-photo" src="images/speakers/ankit-haseeja.webp" alt="Ankit Haseeja" width="400"
+              height="400" loading="lazy" decoding="async">
+            <h3>Ankit Haseeja</h3>
+            <p class="speaker-role">Senior AI Engineer, JPMorganChase</p>
+            <p class="speaker-note">AWS Golden Jacket</p>
+            <span class="speaker-session">AWS Certification Roadmap</span>
+          </a>
+          <a class="card speaker-card" href="https://www.linkedin.com/in/nilesh-vaghela/" target="_blank"
+            rel="noopener noreferrer">
+            <img class="speaker-photo" src="images/speakers/nilesh-vaghela.webp" alt="Nilesh Vaghela" width="400"
+              height="400" loading="lazy" decoding="async">
+            <h3>Nilesh Vaghela</h3>
+            <p class="speaker-role">CEO, ElectroMech CloudTech</p>
+            <p class="speaker-note">AWS Community Hero</p>
+            <span class="speaker-session">Cloud Ignite</span>
+          </a>
+          <a class="card speaker-card" href="https://www.linkedin.com/in/dimple-vaghela-ba45447b/" target="_blank"
+            rel="noopener noreferrer">
+            <img class="speaker-photo" src="images/speakers/dimple-vaghela.webp" alt="Dimple Vaghela" width="400"
+              height="400" loading="lazy" decoding="async">
+            <h3>Dimple Vaghela</h3>
+            <p class="speaker-role">Director &amp; CFO, ElectroMech CloudTech</p>
+            <p class="speaker-note">AWS Community Hero</p>
+            <span class="speaker-session">Cloud Ignite</span>
+          </a>
+          <a class="card speaker-card" href="https://www.linkedin.com/in/manthan340/" target="_blank"
+            rel="noopener noreferrer">
+            <img class="speaker-photo" src="images/speakers/manthan-tripathi.webp" alt="Manthan Tripathi" width="400"
+              height="400" loading="lazy" decoding="async">
+            <h3>Manthan Tripathi</h3>
+            <p class="speaker-role">Technical Architect, Proclink Consulting</p>
+            <p class="speaker-note">AWS Community Builder</p>
+            <span class="speaker-session">Cloud Ignite</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ─────────────────────────────────────────── -->
+    <section class="section section-alt" id="voices" aria-label="What members say">
+      <div class="container">
+        <div class="sec-hdr">
+          <span class="kicker">From our members</span>
+          <h2>What students say after a session.</h2>
+        </div>
+        <!-- SAMPLE QUOTES: written as examples. Replace them with real quotes from
+             attendees (ask their permission). -->
+        <div class="quotes-grid">
+          <figure class="card quote-card">
+            <blockquote>I came in not knowing what a region or an EC2 instance was. I left knowing exactly where to
+              start, and signed up for AWS Skill Builder the same night.</blockquote>
+            <figcaption>LJIET student <span class="quote-meta">Cloud Ignite</span></figcaption>
+          </figure>
+          <figure class="card quote-card">
+            <blockquote>I didn't know which certification to take first. Now I have a plan: Cloud Practitioner this
+              semester, then Solutions Architect Associate.</blockquote>
+            <figcaption>LJIET student <span class="quote-meta">AWS Certification Roadmap</span></figcaption>
+          </figure>
+          <figure class="card quote-card">
+            <blockquote>Seeing how Netflix uses caching and auto scaling made system design finally click for me. Best
+              session I've attended in college.</blockquote>
+            <figcaption>LJIET student <span class="quote-meta">Netflix N Build</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ── GALLERY ────────────────────────────────────────────── -->
     <section class="section section-alt" id="gallery">
       <div class="container">
         <div class="sec-hdr">
           <span class="kicker">Gallery</span>
-          <h2>Snapshots from labs, coding sessions &amp; demo days.</h2>
-          <p class="sec-sub">Moments captured across our hands-on workshops, certification bootcamps, and student
-            squads.</p>
+          <h2>Moments from our sessions.</h2>
+          <p class="sec-sub">From a packed auditorium at Cloud Ignite to our online deep dives.</p>
         </div>
 
         <!-- Category Filter Tabs -->
@@ -959,71 +1031,13 @@
         <!-- Horizontal Snap Reel Carousel -->
         <div class="gallery-carousel-wrapper">
           <div class="gallery-track" id="galleryGrid">
-            <!-- Photo 1 (Event 3) -->
-            <article class="gallery-card" data-event="event3">
+            <!-- Photo 1 (Event 1) -->
+            <article class="gallery-card" data-event="event1">
               <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Netflix N Build Keynote &amp; Streaming Architecture">
-                <img src="images/event3/IMG_9523.PNG" alt="Netflix N Build: Keynote and Streaming Architecture session"
-                  width="600" height="450" loading="lazy">
-                <span class="gallery-badge">Netflix N Build</span>
-                <div class="gallery-overlay">
-                  <span class="gallery-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
-                    </svg>
-                  </span>
-                  <span class="gallery-view-hint">Click to enlarge</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Photo 2 (Event 3) -->
-            <article class="gallery-card" data-event="event3">
-              <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Meet the Speaker Vaibhav Kaushik &amp; Interactive Session">
-                <img src="images/event3/IMG_9524.PNG"
-                  alt="Meet the Speaker Vaibhav Kaushik and interactive community session" width="600" height="450"
-                  loading="lazy">
-                <span class="gallery-badge">Netflix N Build</span>
-                <div class="gallery-overlay">
-                  <span class="gallery-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
-                    </svg>
-                  </span>
-                  <span class="gallery-view-hint">Click to enlarge</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Photo 1 (Event 2) -->
-            <article class="gallery-card" data-event="event2">
-              <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: AWS Certification Roadmap Keynote">
-                <img src="images/event2/p1.png" alt="AWS Certification: Your Roadmap to the Golden Jacket Keynote"
-                  width="600" height="450" loading="lazy">
-                <span class="gallery-badge">AWS Certification</span>
-                <div class="gallery-overlay">
-                  <span class="gallery-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
-                    </svg>
-                  </span>
-                  <span class="gallery-view-hint">Click to enlarge</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Photo 2 (Event 2) -->
-            <article class="gallery-card" data-event="event2">
-              <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Golden Jacket Milestones &amp; Journey">
-                <img src="images/event2/p2.png" alt="Golden Jacket Milestones and Journey discussion" width="600"
+                aria-label="Enlarge: Students and speakers at Cloud Ignite">
+                <img src="images/event1/IMG_7735.webp" alt="About a hundred students with the speakers in the auditorium at Cloud Ignite" width="600"
                   height="450" loading="lazy">
-                <span class="gallery-badge">AWS Certification</span>
+                <span class="gallery-badge">Cloud Ignite</span>
                 <div class="gallery-overlay">
                   <span class="gallery-zoom-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1036,13 +1050,33 @@
               </div>
             </article>
 
-            <!-- Photo 3 (Event 2) -->
-            <article class="gallery-card" data-event="event2">
+            <!-- Photo 2 (Event 1) -->
+            <article class="gallery-card" data-event="event1">
               <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Interactive Community Q&amp;A">
-                <img src="images/event2/p3.png" alt="Interactive Community Q&A session" width="600" height="450"
+                aria-label="Enlarge: Hands-on Architecture Workshop">
+                <img src="images/event1/20260928_153516.webp"
+                  alt="Hands-on Architecture Workshop at Session 1 Cloud Ignite" width="600" height="450"
                   loading="lazy">
-                <span class="gallery-badge">AWS Certification</span>
+                <span class="gallery-badge">Cloud Ignite</span>
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
+                    </svg>
+                  </span>
+                  <span class="gallery-view-hint">Click to enlarge</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo 3 (Event 1) -->
+            <article class="gallery-card" data-event="event1">
+              <div class="gallery-card-media" tabindex="0" role="button"
+                aria-label="Enlarge: Live Cloud Demo &amp; Sandbox">
+                <img src="images/event1/20260928_160924.webp" alt="Live Cloud Demo and Lab walkthrough" width="600"
+                  height="450" loading="lazy">
+                <span class="gallery-badge">Cloud Ignite</span>
                 <div class="gallery-overlay">
                   <span class="gallery-zoom-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1058,9 +1092,9 @@
             <!-- Photo 4 (Event 1) -->
             <article class="gallery-card" data-event="event1">
               <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Club Inauguration &amp; Opening">
-                <img src="images/event1/IMG_7735.jpg" alt="Session 1 Cloud Ignite Club Inauguration" width="600"
-                  height="450" loading="lazy">
+                aria-label="Enlarge: Speakers and faculty at Cloud Ignite">
+                <img src="images/event1/IMG_0543.webp" alt="Speakers and faculty on stage with their mementos at Cloud Ignite"
+                  width="600" height="450" loading="lazy">
                 <span class="gallery-badge">Cloud Ignite</span>
                 <div class="gallery-overlay">
                   <span class="gallery-zoom-icon" aria-hidden="true">
@@ -1077,68 +1111,106 @@
             <!-- Photo 5 (Event 1) -->
             <article class="gallery-card" data-event="event1">
               <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Hands-on Architecture Workshop">
-                <img src="images/event1/20260928_153516.jpg"
-                  alt="Hands-on Architecture Workshop at Session 1 Cloud Ignite" width="600" height="450"
-                  loading="lazy">
-                <span class="gallery-badge">Cloud Ignite</span>
-                <div class="gallery-overlay">
-                  <span class="gallery-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
-                    </svg>
-                  </span>
-                  <span class="gallery-view-hint">Click to enlarge</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Photo 6 (Event 1) -->
-            <article class="gallery-card" data-event="event1">
-              <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Live Cloud Demo &amp; Sandbox">
-                <img src="images/event1/20260928_160924.jpg" alt="Live Cloud Demo and Lab walkthrough" width="600"
-                  height="450" loading="lazy">
-                <span class="gallery-badge">Cloud Ignite</span>
-                <div class="gallery-overlay">
-                  <span class="gallery-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
-                    </svg>
-                  </span>
-                  <span class="gallery-view-hint">Click to enlarge</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Photo 7 (Event 1) -->
-            <article class="gallery-card" data-event="event1">
-              <div class="gallery-card-media" tabindex="0" role="button"
-                aria-label="Enlarge: Student Builders &amp; Squad Cohorts">
-                <img src="images/event1/IMG_0543.jpg" alt="Student Builders Squads participating in Cloud Ignite"
-                  width="600" height="450" loading="lazy">
-                <span class="gallery-badge">Cloud Ignite</span>
-                <div class="gallery-overlay">
-                  <span class="gallery-zoom-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
-                    </svg>
-                  </span>
-                  <span class="gallery-view-hint">Click to enlarge</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Photo 8 (Event 1) -->
-            <article class="gallery-card" data-event="event1">
-              <div class="gallery-card-media" tabindex="0" role="button"
                 aria-label="Enlarge: Audience &amp; Community Interaction">
-                <img src="images/event1/IMG_0975.jpg" alt="Audience and student interaction during Session 1"
+                <img src="images/event1/IMG_0975.webp" alt="Audience and student interaction during Session 1"
                   width="600" height="450" loading="lazy">
                 <span class="gallery-badge">Cloud Ignite</span>
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
+                    </svg>
+                  </span>
+                  <span class="gallery-view-hint">Click to enlarge</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo 6 (Event 3) -->
+            <article class="gallery-card" data-event="event3">
+              <div class="gallery-card-media" tabindex="0" role="button"
+                aria-label="Enlarge: Netflix N Build Keynote &amp; Streaming Architecture">
+                <img src="images/event3/IMG_9523.webp" alt="Netflix N Build: Keynote and Streaming Architecture session"
+                  width="600" height="450" loading="lazy">
+                <span class="gallery-badge">Netflix N Build</span>
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
+                    </svg>
+                  </span>
+                  <span class="gallery-view-hint">Click to enlarge</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo 7 (Event 3) -->
+            <article class="gallery-card" data-event="event3">
+              <div class="gallery-card-media" tabindex="0" role="button"
+                aria-label="Enlarge: Meet the Speaker Vaibhav Kaushik &amp; Interactive Session">
+                <img src="images/event3/IMG_9524.webp"
+                  alt="Meet the Speaker Vaibhav Kaushik and interactive community session" width="600" height="450"
+                  loading="lazy">
+                <span class="gallery-badge">Netflix N Build</span>
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
+                    </svg>
+                  </span>
+                  <span class="gallery-view-hint">Click to enlarge</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo 8 (Event 2) -->
+            <article class="gallery-card" data-event="event2">
+              <div class="gallery-card-media" tabindex="0" role="button"
+                aria-label="Enlarge: AWS Certification Roadmap Keynote">
+                <img src="images/event2/p1.webp" alt="AWS Certification: Your Roadmap to the Golden Jacket Keynote"
+                  width="600" height="450" loading="lazy">
+                <span class="gallery-badge">AWS Certification</span>
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
+                    </svg>
+                  </span>
+                  <span class="gallery-view-hint">Click to enlarge</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo 9 (Event 2) -->
+            <article class="gallery-card" data-event="event2">
+              <div class="gallery-card-media" tabindex="0" role="button"
+                aria-label="Enlarge: Golden Jacket Milestones &amp; Journey">
+                <img src="images/event2/p2.webp" alt="Golden Jacket Milestones and Journey discussion" width="600"
+                  height="450" loading="lazy">
+                <span class="gallery-badge">AWS Certification</span>
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M15 3h6v6m0-6L14 10M9 21H3v-6m0 6l7-7" />
+                    </svg>
+                  </span>
+                  <span class="gallery-view-hint">Click to enlarge</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Photo 10 (Event 2) -->
+            <article class="gallery-card" data-event="event2">
+              <div class="gallery-card-media" tabindex="0" role="button"
+                aria-label="Enlarge: Interactive Community Q&amp;A">
+                <img src="images/event2/p3.webp" alt="Interactive Community Q&A session" width="600" height="450"
+                  loading="lazy">
+                <span class="gallery-badge">AWS Certification</span>
                 <div class="gallery-overlay">
                   <span class="gallery-zoom-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1192,12 +1264,12 @@
         <div class="sec-hdr">
           <span class="kicker">Team</span>
           <h2>Core Team</h2>
-          <p>Faculty mentors, student leads, and domain officers building the AWS community at LJIET.</p>
+          <p>The faculty coordinator and student leads who run the club, plan the sessions and bring in the speakers.</p>
         </div>
 
         <div class="captain-row">
           <article class="card captain-card">
-            <img class="avatar" src="images/tushar-thakar.jpeg" alt="Tushar Thakar - Faculty Coordinator" width="110"
+            <img class="avatar" src="images/team/tushar-thakar.webp" alt="Tushar Thakar - Faculty Coordinator" width="110"
               height="110" loading="lazy" decoding="async" style="object-fit: cover;">
             <div>
               <h3>Tushar Thakar</h3>
@@ -1207,7 +1279,7 @@
             </div>
           </article>
           <article class="card captain-card">
-            <div class="avatar"><img src="images/Anjali.jpg" alt="Anjali Dubey - President &amp; Chapter Lead"
+            <div class="avatar"><img src="images/team/anjali.webp" alt="Anjali Dubey - President &amp; Chapter Lead"
                 width="110" height="110" loading="lazy" decoding="async">
             </div>
             <div>
@@ -1229,7 +1301,7 @@
 
         <div class="core-grid">
           <article class="card core-card">
-            <div class="avatar"><img src="images/Romin.jpg" alt="Romin Kevadiya - Technical Lead" width="90" height="90"
+            <div class="avatar"><img src="images/team/romin.webp" alt="Romin Kevadiya - Technical Lead" width="90" height="90"
                 loading="lazy" decoding="async">
             </div>
             <h3>Romin Kevadiya</h3>
@@ -1245,7 +1317,7 @@
             </div>
           </article>
           <article class="card core-card">
-            <div class="avatar"><img src="images/indrakshi.jpg" alt="Indrakshi Singh C. - Content Lead" width="90"
+            <div class="avatar"><img src="images/team/indrakshi.webp" alt="Indrakshi Singh C. - Content Lead" width="90"
                 height="90" loading="lazy" decoding="async"></div>
             <h3>Indrakshi Singh C.</h3>
             <div class="member-role">Content Lead</div>
@@ -1260,7 +1332,7 @@
             </div>
           </article>
           <article class="card core-card">
-            <div class="avatar"><img src="images/Rajvee.jpg" alt="Rajvee Kapadia - Marketing Lead" width="90"
+            <div class="avatar"><img src="images/team/rajvee.webp" alt="Rajvee Kapadia - Marketing Lead" width="90"
                 height="90" loading="lazy" decoding="async">
             </div>
             <h3>Rajvee Kapadia</h3>
@@ -1276,7 +1348,7 @@
             </div>
           </article>
           <article class="card core-card">
-            <div class="avatar"><img src="images/Labdhi.jpg" alt="Labdhi Shah - Social Media Lead" width="90"
+            <div class="avatar"><img src="images/team/labdhi.webp" alt="Labdhi Shah - Social Media Lead" width="90"
                 height="90" loading="lazy" decoding="async">
             </div>
             <h3>Labdhi Shah</h3>
@@ -1292,7 +1364,7 @@
             </div>
           </article>
           <article class="card core-card">
-            <div class="avatar avatar-devam"><img src="images/devam.PNG" alt="Devam Doshi - Event Management Lead"
+            <div class="avatar avatar-devam"><img src="images/team/devam.webp" alt="Devam Doshi - Event Management Lead"
                 width="90" height="90" loading="lazy" decoding="async"></div>
             <h3>Devam Doshi</h3>
             <div class="member-role">Event Management Lead</div>
@@ -1313,76 +1385,142 @@
     <!-- ── JOIN ─────────────────────────────────────────────── -->
     <section class="section section-alt" id="join">
       <div class="container">
-        <div class="join-panel">
-          <div class="join-content">
-            <div>
-              <span class="kicker">Join the community</span>
-              <h2>Enter the next cohort with a project, a squad, and a standard.</h2>
-              <p>Register to access shared cloud sandboxes, receive peer feedback, join study cohorts, and build work
-                you can talk about in interviews.</p>
-
-              <div class="join-meta">
-                <span class="meta-chip"><strong>AWS SBG:</strong> Authorized Partner</span>
-                <span class="meta-chip"><strong>Current Cohort:</strong> Sep 2026</span>
-                <span class="meta-chip"><strong>Focus:</strong> Cloud Practitioner</span>
-              </div>
-
-              <div class="join-socials">
-                <a class="join-social-link"
-                  href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology" target="_blank"
-                  rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                  Meetup
-                </a>
-                <a class="join-social-link"
-                  href="https://www.linkedin.com/company/aws-student-builder-group-at-ljiet/posts/" target="_blank"
-                  rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect x="2" y="9" width="4" height="12" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                  LinkedIn Page
-                </a>
-                <a class="join-social-link" href="https://www.linkedin.com/groups/26960015" target="_blank"
-                  rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect x="2" y="9" width="4" height="12" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                  LinkedIn Group
-                </a>
-                <a class="join-social-link" href="https://www.instagram.com/aws.sbg_lj?stkn=MWoxcG5weTBmdTI5OA=="
-                  target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                  Instagram
-                </a>
-              </div>
-
-              <div class="join-btns">
-                <a class="btn btn-outline" href="#events">View Events</a>
-              </div>
-            </div>
-
-          </div>
+        <div class="sec-hdr">
+          <span class="kicker">Join the community</span>
+          <h2>Three steps to get in.</h2>
+          <p>It takes a minute. Meetup is where every session is announced first.</p>
         </div>
+        <ol class="steps">
+          <li class="card step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Join Meetup &amp; our WhatsApp community</h3>
+            <p>Every session is announced on Meetup with its RSVP link. The WhatsApp community keeps you in the
+              loop.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary"
+                href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/" target="_blank"
+                rel="noopener noreferrer">Join on Meetup</a>
+              <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/KSJYR4fgJ4i4Y0VX1bzNOx" target="_blank"
+                rel="noopener noreferrer">
+                <svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+                Join WhatsApp
+              </a>
+            </div>
+          </li>
+          <li class="card step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Follow us</h3>
+            <p>Recaps, photos, speaker announcements and opportunities.</p>
+            <div class="step-links">
+              <a class="join-social-link" href="https://www.instagram.com/aws.sbg_lj" target="_blank"
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                Instagram
+              </a>
+              <a class="join-social-link"
+                href="https://www.linkedin.com/company/aws-student-builder-group-at-ljiet/posts/" target="_blank"
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                LinkedIn
+              </a>
+              <a class="join-social-link" href="https://www.linkedin.com/groups/26960015" target="_blank"
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                LinkedIn Group
+              </a>
+            </div>
+          </li>
+          <li class="card step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Come to the next session</h3>
+            <p>Bring a laptop for hands-on sessions. No cloud experience needed.</p>
+            <a class="btn btn-outline" href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/"
+              target="_blank" rel="noopener noreferrer">Upcoming on Meetup</a>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ── CONTACT ────────────────────────────────────────────── -->
+    <!-- ── FAQ ─────────────────────────────────────────────────── -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <span class="kicker">FAQ</span>
+          <h2>Questions students ask us.</h2>
+          <p>Everything you need to know before your first session. Still have a question? Message us, we're happy to
+            help.</p>
+          <div class="faq-contact">
+            <a class="join-social-link" href="https://www.instagram.com/aws.sbg_lj" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              Message on Instagram
+            </a>
+            <a class="join-social-link" href="https://www.linkedin.com/company/aws-student-builder-group-at-ljiet/posts/"
+              target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Who can join?</summary>
+            <p>Anyone. Any branch, any year, and you don't need to be an LJIET student.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to know cloud already?</summary>
+            <p>No. Sessions start from the basics. Curiosity is enough.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I hear about new sessions?</summary>
+            <p>Join our <a href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/"
+                target="_blank" rel="noopener noreferrer">Meetup group</a> and our
+              <a href="https://chat.whatsapp.com/KSJYR4fgJ4i4Y0VX1bzNOx" target="_blank" rel="noopener noreferrer">WhatsApp community</a>: every session is
+              announced there first, then on Instagram and LinkedIn.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I get a certificate for attending?</summary>
+            <p>Yes, attendees receive a certificate of participation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can I join the core team?</summary>
+            <p>We announce it whenever we're recruiting volunteers. Follow us on
+              <a href="https://www.instagram.com/aws.sbg_lj" target="_blank" rel="noopener noreferrer">Instagram</a>
+              and
+              <a href="https://www.linkedin.com/company/aws-student-builder-group-at-ljiet/posts/" target="_blank"
+                rel="noopener noreferrer">LinkedIn</a> so you don't miss it.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -1426,13 +1564,20 @@
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
               </svg>
             </a>
+            <a href="https://chat.whatsapp.com/KSJYR4fgJ4i4Y0VX1bzNOx" target="_blank" rel="noopener noreferrer"
+              aria-label="WhatsApp community">
+              <svg class="wa-logo" viewBox="0 0 24 24">
+                <path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </a>
           </div>
         </div>
         <div class="footer-col footer-col-nav">
           <h4>Explore</h4>
           <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#events">Events</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#events">Past sessions</a></li>
+            <li><a href="#speakers">Speakers</a></li>
           </ul>
         </div>
         <div class="footer-col footer-col-nav">
@@ -1440,7 +1585,8 @@
           <ul class="footer-links">
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#team">Team</a></li>
-            <li><a href="#join">Join Us</a></li>
+            <li><a href="#join">Join us</a></li>
+            <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
         <div class="footer-col footer-col-location">
@@ -1495,7 +1641,7 @@
           </svg>
         </button>
         <div class="pm-img-wrap">
-          <img src="images/Event.jpeg" alt="Image preview" class="pm-img" id="pmImg" loading="lazy" decoding="async">
+          <img src="images/event3/poster.webp" alt="Image preview" class="pm-img" id="pmImg" loading="lazy" decoding="async">
         </div>
         <button class="pm-nav pm-nav--next" id="pmNavNext" type="button" aria-label="Next photo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
