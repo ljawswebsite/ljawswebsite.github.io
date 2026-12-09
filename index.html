@@ -320,18 +320,17 @@
       </div>
     </section>
 
-    <!-- ── NEXT SESSION ─────────────────────────────────────────
-         Hidden for now. To show it: fill in the card and delete the word
-         "hidden" from the <section> tag below. -->
-    <section class="next-wrap" id="next" aria-label="Next session" hidden>
+    <!-- ── NEXT SESSION ───────────────────────────────────────── -->
+    <section class="next-wrap" id="next" aria-label="Next session">
       <div class="container">
         <article class="next-card">
           <div class="next-badge">
             <span class="next-badge-dot" aria-hidden="true"></span>
-            Next session
+            Upcoming Event
           </div>
           <div class="next-main">
-            <h2 class="next-title"><span class="ph">Session title</span></h2>
+            <h2 class="next-title">CloudCraft - AWS Hands-On Workshop</h2>
+            <p class="next-subtitle">Build, Deploy &amp; Scale on AWS - Hands-On Edition</p>
             <ul class="next-meta">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -341,7 +340,7 @@
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span class="ph">Date &amp; time (IST)</span>
+                <span>10th Oct &middot; 10:00 AM to 12:30 PM</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -349,7 +348,7 @@
                   <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span class="ph">Venue or "Online"</span>
+                <span>LJ University</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -357,19 +356,24 @@
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                   <circle cx="12" cy="7" r="4" />
                 </svg>
-                <span class="ph">Speaker, role, company</span>
+                <span>Speaker: Krutarth Rindani</span>
               </li>
             </ul>
           </div>
-          <a class="btn btn-primary next-cta"
-            href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/" target="_blank"
-            rel="noopener noreferrer">
-            RSVP on Meetup
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </a>
+          <div class="next-actions">
+            <button type="button" class="btn btn-outline next-details-btn" id="openNewEventModalBtn">
+              About Event
+            </button>
+            <a class="btn btn-primary next-cta"
+              href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/" target="_blank"
+              rel="noopener noreferrer">
+              RSVP on Meetup
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
         </article>
       </div>
     </section>
@@ -1561,6 +1565,116 @@
       <div class="pm-footer" id="pmFooter">
         <p id="pmCaption"></p>
         <span class="pm-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate &bull; <kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NEW EVENT ANNOUNCEMENT MODAL ───────────────────────── -->
+  <div class="eam-modal" id="newEventModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="newEventTitle">
+    <div class="eam-backdrop" id="newEventBackdrop"></div>
+    <div class="eam-container">
+      <div class="eam-header">
+        <div class="eam-badge-group">
+          <span class="eam-badge">
+            <span class="eam-badge-dot" aria-hidden="true"></span>
+            New Event Announcement
+          </span>
+          <span class="eam-tag">Hands-On Workshop</span>
+        </div>
+        <button class="eam-close" id="newEventClose" type="button" aria-label="Close event announcement">&times;</button>
+      </div>
+
+      <div class="eam-scroll">
+        <div class="eam-hero">
+          <h2 class="eam-title" id="newEventTitle">CloudCraft - AWS Hands-On Workshop</h2>
+          <p class="eam-subtitle">Build, Deploy &amp; Scale on AWS - Hands-On Edition</p>
+
+          <div class="eam-meta-grid">
+            <div class="eam-meta-item">
+              <span class="eam-meta-label">Speaker</span>
+              <span class="eam-meta-value">Krutarth Rindani</span>
+            </div>
+            <div class="eam-meta-item">
+              <span class="eam-meta-label">Venue</span>
+              <span class="eam-meta-value">LJ University</span>
+            </div>
+            <div class="eam-meta-item">
+              <span class="eam-meta-label">Date</span>
+              <span class="eam-meta-value">10th Oct</span>
+            </div>
+            <div class="eam-meta-item">
+              <span class="eam-meta-label">Timing</span>
+              <span class="eam-meta-value">10:00 AM to 12:30 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="eam-body">
+          <div class="eam-section">
+            <h3 class="eam-section-title">What Will Happen</h3>
+            <ol class="eam-agenda">
+              <li><span class="eam-step-num">01</span><span>Intro to AWS Cloud - What is Cloud &amp; why AWS?</span></li>
+              <li><span class="eam-step-num">02</span><span>AWS Core Services Overview - EC2, S3, IAM, Lambda</span></li>
+              <li><span class="eam-step-num">03</span><span>Launch your first EC2 Instance + Host a Website</span></li>
+              <li><span class="eam-step-num">04</span><span>Store &amp; Host with S3 + Static Website</span></li>
+              <li><span class="eam-step-num">05</span><span>Build a Serverless Function with Lambda</span></li>
+              <li><span class="eam-step-num">06</span><span>Live Q&amp;A + Career Roadmap in Cloud</span></li>
+            </ol>
+          </div>
+
+          <div class="eam-info-columns">
+            <div class="eam-info-box">
+              <h3 class="eam-section-title">What Students Need to Bring</h3>
+              <ul class="eam-checklist">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Laptop (fully charged)</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>AWS Free Tier Account (we will help create if not there)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="eam-info-box eam-info-box--perks">
+              <h3 class="eam-section-title">Facilities Provided</h3>
+              <div class="eam-perks-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Food, Water, WiFi &amp; Goodies Provided</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eam-footer">
+        <a class="btn btn-primary"
+          href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/" target="_blank"
+          rel="noopener noreferrer">
+          RSVP on Meetup
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/KSJYR4fgJ4i4Y0VX1bzNOx" target="_blank"
+          rel="noopener noreferrer">
+          Join WhatsApp
+        </a>
+        <button type="button" class="btn eam-dismiss-btn" id="newEventDismiss">
+          Explore Website
+        </button>
       </div>
     </div>
   </div>

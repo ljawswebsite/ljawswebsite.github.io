@@ -716,3 +716,37 @@ document.addEventListener('DOMContentLoaded', () => {
     el.classList.add('ph--flash');
   });
 });
+
+/* ─── NEW EVENT ANNOUNCEMENT MODAL ──────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  const newEventModal = document.getElementById('newEventModal');
+  if (!newEventModal) return;
+
+  const newEventBackdrop = document.getElementById('newEventBackdrop');
+  const newEventClose = document.getElementById('newEventClose');
+  const newEventDismiss = document.getElementById('newEventDismiss');
+  const openNewEventModalBtn = document.getElementById('openNewEventModalBtn');
+
+  const openNewEventModal = () => {
+    newEventModal.classList.add('active');
+    newEventModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeNewEventModal = () => {
+    newEventModal.classList.remove('active');
+    newEventModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  if (newEventClose) newEventClose.addEventListener('click', closeNewEventModal);
+  if (newEventDismiss) newEventDismiss.addEventListener('click', closeNewEventModal);
+  if (newEventBackdrop) newEventBackdrop.addEventListener('click', closeNewEventModal);
+  if (openNewEventModalBtn) openNewEventModalBtn.addEventListener('click', openNewEventModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && newEventModal.classList.contains('active')) {
+      closeNewEventModal();
+    }
+  });
+});
