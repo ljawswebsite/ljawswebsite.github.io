@@ -323,25 +323,43 @@
     <!-- ── NEXT SESSION ───────────────────────────────────────── -->
     <section class="next-wrap" id="next" aria-label="Next session">
       <div class="container">
-        <article class="next-card">
-          <div class="next-badge">
-            <span class="next-badge-dot" aria-hidden="true"></span>
-            Upcoming Event
-          </div>
+        <article class="next-card" data-event-start="2026-12-20T10:00:00+05:30"
+          data-event-end="2026-12-20T12:30:00+05:30" aria-labelledby="nextTitle">
+
+          <button type="button" class="next-poster" id="openNewEventPosterBtn"
+            aria-label="View CloudCraft workshop details">
+            <img src="images/event4/cover.webp" alt="CloudCraft - AWS Hands-On Workshop poster" width="1200"
+              height="675" loading="lazy" decoding="async">
+            <span class="next-poster-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+              View details
+            </span>
+          </button>
+
           <div class="next-main">
-            <h2 class="next-title">CloudCraft - AWS Hands-On Workshop</h2>
-            <p class="next-subtitle">Build, Deploy &amp; Scale on AWS - Hands-On Edition</p>
+            <div class="next-topline">
+              <span class="next-badge">
+                <span class="next-badge-dot" aria-hidden="true"></span>
+                <span class="next-badge-text">RSVPs open</span>
+              </span>
+              <span class="next-kind">Next session &middot; On campus</span>
+            </div>
+
+            <h2 class="next-title" id="nextTitle">CloudCraft <span class="hl">AWS Hands-On Workshop</span></h2>
+            <p class="next-subtitle">Bring a laptop. Leave with a website on EC2, static hosting on S3 and your first
+              Lambda function, all built live with us.</p>
+
+            <ul class="next-stack" aria-label="AWS services you will use">
+              <li><span class="next-svc next-svc--ec2" aria-hidden="true"></span>EC2</li>
+              <li><span class="next-svc next-svc--s3" aria-hidden="true"></span>S3</li>
+              <li><span class="next-svc next-svc--lambda" aria-hidden="true"></span>Lambda</li>
+              <li><span class="next-svc next-svc--iam" aria-hidden="true"></span>IAM</li>
+            </ul>
+
             <ul class="next-meta">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-                <span>10th Oct &middot; 10:00 AM to 12:30 PM</span>
-              </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true">
@@ -358,21 +376,46 @@
                 </svg>
                 <span>Speaker: Krutarth Rindani</span>
               </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+                <span>Food, WiFi &amp; goodies provided</span>
+              </li>
             </ul>
           </div>
-          <div class="next-actions">
-            <button type="button" class="btn btn-outline next-details-btn" id="openNewEventModalBtn">
-              About Event
-            </button>
-            <a class="btn btn-primary next-cta"
-              href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/" target="_blank"
-              rel="noopener noreferrer">
-              RSVP on Meetup
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </a>
+
+          <div class="next-stub">
+            <p class="next-when">
+              <span class="next-when-day">Sun, 20 Dec</span>
+              <span class="next-when-time">10:00 am &ndash; 12:30 pm</span>
+            </p>
+
+            <div class="next-countdown" id="nextCountdown" hidden>
+              <span class="next-cd-label" id="nextCdLabel">Starts in</span>
+              <div class="next-cd-grid" role="timer" aria-labelledby="nextCdLabel">
+                <span class="next-cd-cell"><b data-cd="d">00</b><small>days</small></span>
+                <span class="next-cd-cell"><b data-cd="h">00</b><small>hrs</small></span>
+                <span class="next-cd-cell"><b data-cd="m">00</b><small>min</small></span>
+                <span class="next-cd-cell"><b data-cd="s">00</b><small>sec</small></span>
+              </div>
+            </div>
+
+            <div class="next-actions">
+              <a class="btn btn-primary next-cta"
+                href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/"
+                target="_blank" rel="noopener noreferrer">
+                <span class="next-cta-text">Reserve your seat</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-outline-invert next-details-btn" id="openNewEventModalBtn">
+                See the agenda
+              </button>
+            </div>
           </div>
         </article>
       </div>
@@ -1586,6 +1629,9 @@
       </div>
 
       <div class="eam-scroll">
+        <img class="eam-poster" src="images/event4/cover.webp"
+          alt="CloudCraft - AWS Hands-On Workshop poster: LJ Institute of Engineering and Technology" width="1200"
+          height="675" loading="lazy" decoding="async">
         <div class="eam-hero">
           <h2 class="eam-title" id="newEventTitle">CloudCraft - AWS Hands-On Workshop</h2>
           <p class="eam-subtitle">Build, Deploy &amp; Scale on AWS - Hands-On Edition</p>
@@ -1601,7 +1647,7 @@
             </div>
             <div class="eam-meta-item">
               <span class="eam-meta-label">Date</span>
-              <span class="eam-meta-value">10th Oct</span>
+              <span class="eam-meta-value">Sun, 20 Dec</span>
             </div>
             <div class="eam-meta-item">
               <span class="eam-meta-label">Timing</span>

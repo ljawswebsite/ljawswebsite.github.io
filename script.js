@@ -717,6 +717,55 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+/* ─── NEXT SESSION COUNTDOWN ────────────────────────────────── */
+// Counts down to data-event-start on .next-card, then flips the badge to
+// "Happening now" during the event and "Just wrapped" after data-event-end.
+document.addEventListener('DOMContentLoaded', () => {
+  const card = document.querySelector('.next-card[data-event-start]');
+  if (!card) return;
+
+  const start = Date.parse(card.dataset.eventStart);
+  const end = Date.parse(card.dataset.eventEnd || card.dataset.eventStart);
+  if (Number.isNaN(start)) return;
+
+  const countdown = document.getElementById('nextCountdown');
+  const badgeText = card.querySelector('.next-badge-text');
+  const ctaText = card.querySelector('.next-cta-text');
+  const cells = {};
+  card.querySelectorAll('[data-cd]').forEach((el) => { cells[el.dataset.cd] = el; });
+  const pad = (n) => String(n).padStart(2, '0');
+
+  let timer = null;
+  const tick = () => {
+    const now = Date.now();
+
+    if (now < start) {
+      const total = Math.floor((start - now) / 1000);
+      cells.d.textContent = pad(Math.floor(total / 86400));
+      cells.h.textContent = pad(Math.floor((total % 86400) / 3600));
+      cells.m.textContent = pad(Math.floor((total % 3600) / 60));
+      cells.s.textContent = pad(total % 60);
+      countdown.hidden = false;
+      return;
+    }
+
+    countdown.hidden = true;
+    if (now < end) {
+      card.classList.add('is-live');
+      if (badgeText) badgeText.textContent = 'Happening now';
+    } else {
+      card.classList.remove('is-live');
+      card.classList.add('is-past');
+      if (badgeText) badgeText.textContent = 'Just wrapped';
+      if (ctaText) ctaText.textContent = 'View on Meetup';
+      clearInterval(timer);
+    }
+  };
+
+  tick();
+  timer = setInterval(tick, 1000);
+});
+
 /* ─── NEW EVENT ANNOUNCEMENT MODAL ──────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   const newEventModal = document.getElementById('newEventModal');
@@ -743,6 +792,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (newEventDismiss) newEventDismiss.addEventListener('click', closeNewEventModal);
   if (newEventBackdrop) newEventBackdrop.addEventListener('click', closeNewEventModal);
   if (openNewEventModalBtn) openNewEventModalBtn.addEventListener('click', openNewEventModal);
+  const openNewEventPosterBtn = document.getElementById('openNewEventPosterBtn');
+  if (openNewEventPosterBtn) openNewEventPosterBtn.addEventListener('click', openNewEventModal);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && newEventModal.classList.contains('active')) {
