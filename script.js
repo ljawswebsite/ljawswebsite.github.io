@@ -795,6 +795,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const newEventContainer = newEventModal.querySelector('.eam-container');
   let lastFocus = null;
 
+  // Only show a focus ring on the close button for keyboard users
+  let usingKeyboard = false;
+  document.addEventListener('keydown', () => { usingKeyboard = true; }, true);
+  document.addEventListener('pointerdown', () => { usingKeyboard = false; }, true);
+
   const openNewEventModal = () => {
     lastFocus = document.activeElement;
     newEventModal.classList.add('active');
@@ -803,20 +808,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // always start from the top of the content
     if (newEventMain) newEventMain.scrollTop = 0;
     if (newEventContainer) newEventContainer.scrollTop = 0;
-    // wait a frame: the modal is still visibility:hidden as its fade starts
-    if (newEventClose) requestAnimationFrame(() => newEventClose.focus({ preventScroll: true }));
+    // keyboard: focus the close button; touch/mouse: focus the dialog itself
+    // (no ring), so Tab still starts inside the popup
+    const target = usingKeyboard ? newEventClose : newEventContainer;
+    if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
   };
 
   const closeNewEventModal = () => {
     newEventModal.classList.remove('active');
     newEventModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    if (usingKeyboard && lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus({ preventScroll: true });
+    } else if (document.activeElement && newEventModal.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
   };
 
   if (newEventClose) newEventClose.addEventListener('click', closeNewEventModal);
   if (newEventBackdrop) newEventBackdrop.addEventListener('click', closeNewEventModal);
-  ['openNewEventModalBtn', 'openNewEventPosterBtn'].forEach((id) => {
+  ['openNewEventModalBtn', 'openNewEventPosterBtn', 'openNewEventHeroBtn'].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) btn.addEventListener('click', openNewEventModal);
   });
