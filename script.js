@@ -529,8 +529,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!posterModal) return;
     posterModal.classList.remove('active');
     posterModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    // the lightbox can sit on top of the event modal: keep the page locked then
+    if (!document.querySelector('.eam-modal.active')) document.body.style.overflow = '';
   };
+
+  // Any [data-poster-lightbox] button opens that poster full screen
+  document.querySelectorAll('[data-poster-lightbox]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const title = btn.dataset.posterTitle || 'Event Poster';
+      openSinglePosterLightbox(btn.dataset.posterLightbox, title, title, 'Upcoming');
+    });
+  });
 
   const navigateLightbox = (step) => {
     if (currentLightboxMode !== 'gallery') return;
@@ -652,6 +662,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (posterModal && posterModal.classList.contains('active')) {
       if (e.key === 'Escape') {
         closePosterModal();
+        // don't let the same Escape also close the event modal underneath
+        e.stopImmediatePropagation();
       } else if (e.key === 'ArrowLeft') {
         navigateLightbox(-1);
       } else if (e.key === 'ArrowRight') {
@@ -718,22 +730,29 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ─── NEXT SESSION COUNTDOWN ────────────────────────────────── */
-// Counts down to data-event-start on .next-card, then flips the badge to
-// "Happening now" during the event and "Just wrapped" after data-event-end.
+// One clock drives every countdown on the page (the "next session" ticket and
+// the event modal). Timing comes from data-event-start / data-event-end on
+// .next-card. During the event the badges read "Happening now"; afterwards
+// "Just wrapped", and the RSVP buttons become "View on Meetup".
 document.addEventListener('DOMContentLoaded', () => {
-  const card = document.querySelector('.next-card[data-event-start]');
-  if (!card) return;
+  const source = document.querySelector('.next-card[data-event-start]');
+  if (!source) return;
 
-  const start = Date.parse(card.dataset.eventStart);
-  const end = Date.parse(card.dataset.eventEnd || card.dataset.eventStart);
+  const start = Date.parse(source.dataset.eventStart);
+  const end = Date.parse(source.dataset.eventEnd || source.dataset.eventStart);
   if (Number.isNaN(start)) return;
 
-  const countdown = document.getElementById('nextCountdown');
-  const badgeText = card.querySelector('.next-badge-text');
-  const ctaText = card.querySelector('.next-cta-text');
-  const cells = {};
-  card.querySelectorAll('[data-cd]').forEach((el) => { cells[el.dataset.cd] = el; });
+  const countdowns = document.querySelectorAll('[data-countdown]');
+  const stateEls = document.querySelectorAll('[data-event-state]');
+  const badges = document.querySelectorAll('[data-event-badge]');
+  const ctas = document.querySelectorAll('[data-event-cta]');
+  const cells = { d: [], h: [], m: [], s: [] };
+  document.querySelectorAll('[data-cd]').forEach((el) => {
+    if (cells[el.dataset.cd]) cells[el.dataset.cd].push(el);
+  });
+
   const pad = (n) => String(n).padStart(2, '0');
+  const setAll = (els, text) => els.forEach((el) => { el.textContent = text; });
 
   let timer = null;
   const tick = () => {
@@ -741,23 +760,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (now < start) {
       const total = Math.floor((start - now) / 1000);
-      cells.d.textContent = pad(Math.floor(total / 86400));
-      cells.h.textContent = pad(Math.floor((total % 86400) / 3600));
-      cells.m.textContent = pad(Math.floor((total % 3600) / 60));
-      cells.s.textContent = pad(total % 60);
-      countdown.hidden = false;
+      setAll(cells.d, pad(Math.floor(total / 86400)));
+      setAll(cells.h, pad(Math.floor((total % 86400) / 3600)));
+      setAll(cells.m, pad(Math.floor((total % 3600) / 60)));
+      setAll(cells.s, pad(total % 60));
+      countdowns.forEach((el) => { el.hidden = false; });
       return;
     }
 
-    countdown.hidden = true;
+    countdowns.forEach((el) => { el.hidden = true; });
     if (now < end) {
-      card.classList.add('is-live');
-      if (badgeText) badgeText.textContent = 'Happening now';
+      stateEls.forEach((el) => el.classList.add('is-live'));
+      setAll(badges, 'Happening now');
     } else {
-      card.classList.remove('is-live');
-      card.classList.add('is-past');
-      if (badgeText) badgeText.textContent = 'Just wrapped';
-      if (ctaText) ctaText.textContent = 'View on Meetup';
+      stateEls.forEach((el) => { el.classList.remove('is-live'); el.classList.add('is-past'); });
+      setAll(badges, 'Just wrapped');
+      setAll(ctas, 'View on Meetup');
       clearInterval(timer);
     }
   };
@@ -766,34 +784,42 @@ document.addEventListener('DOMContentLoaded', () => {
   timer = setInterval(tick, 1000);
 });
 
-/* ─── NEW EVENT ANNOUNCEMENT MODAL ──────────────────────────── */
+/* ─── NEW EVENT MODAL ───────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   const newEventModal = document.getElementById('newEventModal');
   if (!newEventModal) return;
 
   const newEventBackdrop = document.getElementById('newEventBackdrop');
   const newEventClose = document.getElementById('newEventClose');
-  const newEventDismiss = document.getElementById('newEventDismiss');
-  const openNewEventModalBtn = document.getElementById('openNewEventModalBtn');
+  const newEventMain = newEventModal.querySelector('.eam-main');
+  const newEventContainer = newEventModal.querySelector('.eam-container');
+  let lastFocus = null;
 
   const openNewEventModal = () => {
+    lastFocus = document.activeElement;
     newEventModal.classList.add('active');
     newEventModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    // always start from the top of the content
+    if (newEventMain) newEventMain.scrollTop = 0;
+    if (newEventContainer) newEventContainer.scrollTop = 0;
+    // wait a frame: the modal is still visibility:hidden as its fade starts
+    if (newEventClose) requestAnimationFrame(() => newEventClose.focus({ preventScroll: true }));
   };
 
   const closeNewEventModal = () => {
     newEventModal.classList.remove('active');
     newEventModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
   };
 
   if (newEventClose) newEventClose.addEventListener('click', closeNewEventModal);
-  if (newEventDismiss) newEventDismiss.addEventListener('click', closeNewEventModal);
   if (newEventBackdrop) newEventBackdrop.addEventListener('click', closeNewEventModal);
-  if (openNewEventModalBtn) openNewEventModalBtn.addEventListener('click', openNewEventModal);
-  const openNewEventPosterBtn = document.getElementById('openNewEventPosterBtn');
-  if (openNewEventPosterBtn) openNewEventPosterBtn.addEventListener('click', openNewEventModal);
+  ['openNewEventModalBtn', 'openNewEventPosterBtn'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', openNewEventModal);
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && newEventModal.classList.contains('active')) {
