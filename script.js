@@ -776,6 +776,8 @@ document.addEventListener('DOMContentLoaded', () => {
       stateEls.forEach((el) => { el.classList.remove('is-live'); el.classList.add('is-past'); });
       setAll(badges, 'Just wrapped');
       setAll(ctas, 'View on Meetup');
+      document.querySelectorAll('a[data-past-href]').forEach((a) => { a.href = a.dataset.pastHref; });
+      document.querySelectorAll('[data-hide-past]').forEach((el) => { el.style.display = 'none'; });
       clearInterval(timer);
     }
   };

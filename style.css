@@ -5562,29 +5562,48 @@ p {
   background: rgba(255, 153, 0, 0.06);
 }
 
+.eam-box--perks {
+  display: flex;
+  flex-direction: column;
+}
+
+/* one row of equal tiles: icon on top, label underneath */
 .eam-perks {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
 .eam-perks li {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 9px 10px;
-  border-radius: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 153, 0, 0.22);
   background: var(--paper);
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.eam-perks li:hover {
+  border-color: rgba(255, 153, 0, 0.55);
+  transform: translateY(-2px);
 }
 
 .eam-perks svg {
-  width: 16px;
-  height: 16px;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
   flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 153, 0, 0.12);
   color: var(--orange-dark);
 }
 
@@ -5841,6 +5860,14 @@ p {
 
   .eam-actions .eam-wa > span {
     display: none;
+  }
+
+  /* Meetup RSVP gets its own full-width row under Register + WhatsApp */
+  .eam-actions .eam-meetup {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 42px;
+    font-size: 0.88rem;
   }
 
   .eam-actions .eam-wa .wa-logo {

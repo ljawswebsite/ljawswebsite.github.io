@@ -223,8 +223,8 @@
 
 <!-- Registration switch for the next session (banner + popup):
      data-registration="soon"  -> "Registration opening soon"; main button "Join on Meetup" (group page)
-     data-registration="open"  -> "RSVPs open"; main button "Reserve your seat" (Meetup events) -->
-<body data-registration="soon">
+     data-registration="open"  -> "Registration open"; main button "Register now" (Google Form) + Meetup RSVP -->
+<body data-registration="open">
 
   <a href="#home" class="skip-link">Skip to main content</a>
 
@@ -282,7 +282,7 @@
             <span class="hero-announce-date" aria-hidden="true"><b>20</b><small>Dec</small></span>
             <span class="hero-announce-tag">
               <span class="hero-announce-dot" aria-hidden="true"></span>
-              <span data-event-badge><span data-reg="soon">Registration opening soon</span><span data-reg="open">RSVPs
+              <span data-event-badge><span data-reg="soon">Registration opening soon</span><span data-reg="open">Registration
                   open</span></span>
             </span>
             <span class="hero-announce-text"><b>CloudCraft</b><span class="hero-announce-extra"> &middot; AWS Hands-On
@@ -359,7 +359,7 @@
             <div class="next-topline">
               <span class="next-badge">
                 <span class="next-badge-dot" aria-hidden="true"></span>
-                <span class="next-badge-text" data-event-badge><span data-reg="soon">Registration opening soon</span><span data-reg="open">RSVPs open</span></span>
+                <span class="next-badge-text" data-event-badge><span data-reg="soon">Registration opening soon</span><span data-reg="open">Registration open</span></span>
               </span>
               <span class="next-kind">Next session &middot; On campus</span>
             </div>
@@ -390,7 +390,7 @@
                   stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
                 </svg>
-                <span class="next-meta-text"><small>Provided</small><b>Food, WiFi &amp; goodies</b></span>
+                <span class="next-meta-text"><small>Provided</small><b>Food &amp; goodies</b></span>
               </li>
             </ul>
           </div>
@@ -420,12 +420,11 @@
             <path d="M5 12h14M13 5l7 7-7 7" />
           </svg>
               </a>
-              <a class="btn btn-primary next-cta" data-reg="open"
-                href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/"
-                target="_blank" rel="noopener noreferrer">
-                <span class="next-cta-text" data-event-cta>Reserve your seat</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
+              <a class="btn btn-primary next-cta" data-reg="open" href="https://forms.gle/uTFDVbmujTBTQF9U8"
+                data-past-href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/317773697/" target="_blank" rel="noopener noreferrer">
+                <span class="next-cta-text" data-event-cta>Register now</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
               </a>
@@ -1656,7 +1655,7 @@
         <div class="eam-side-top">
           <span class="eam-badge">
             <span class="eam-badge-dot" aria-hidden="true"></span>
-            <span data-event-badge><span data-reg="soon">Registration opening soon</span><span data-reg="open">RSVPs open</span></span>
+            <span data-event-badge><span data-reg="soon">Registration opening soon</span><span data-reg="open">Registration open</span></span>
           </span>
           <span class="eam-tag">Hands-on workshop</span>
         </div>
@@ -1804,13 +1803,6 @@
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01" />
-                </svg>
-                WiFi
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
                 </svg>
                 Goodies
@@ -1834,11 +1826,19 @@
             <path d="M5 12h14M13 5l7 7-7 7" />
           </svg>
         </a>
-        <a class="btn btn-primary next-cta eam-cta" data-reg="open" href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/" target="_blank"
+        <a class="btn btn-primary next-cta eam-cta" data-reg="open" href="https://forms.gle/uTFDVbmujTBTQF9U8" data-past-href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/317773697/" target="_blank"
           rel="noopener noreferrer">
-          <span data-event-cta>Reserve your seat</span>
+          <span data-event-cta>Register now</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
             aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a class="btn next-details-btn eam-meetup" data-reg="open" data-hide-past href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/events/317773697/" target="_blank"
+          rel="noopener noreferrer">
+          <span>Also RSVP on Meetup</span>
+          <svg class="next-details-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 5l7 7-7 7" />
           </svg>
         </a>
