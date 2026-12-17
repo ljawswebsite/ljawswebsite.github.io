@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CloudCraft Event Feedback — AWS Student Builder Group at LJ Institute of Engineering & Technology (LJIET). Share your feedback on our workshop, speaker, and team.">
+  <meta name="theme-color" content="#232F3E">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <title>CloudCraft Event Feedback | AWS Student Builder Group - LJIET Chapter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+
+  <style>
+    /* ══════════════════════════════════════════════════════════════
+       DESIGN TOKENS — AWS Student Builder Group · LJIET Chapter
+       ══════════════════════════════════════════════════════════════ */
+    :root {
+      --ink: #101B2C;
+      --ink-soft: #33415A;
+      --navy: #232F3E;
+      --navy-raise: #344254;
+      --navy-line: #455569;
+
+      --orange: #FF9900;
+      --orange-dark: #DE8600;
+      --blue: #0073BB;
+      --green: #1E9E5A;
+      --danger: #D92D20;
+      --danger-bg: #FEF3F2;
+
+      --paper: #FFFFFF;
+      --paper-alt: #F4F6F9;
+      --line: #E3E7EE;
+      --line-strong: #CBD3DF;
+
+      --muted: #475467;
+      --faint: #717D96;
+
+      --radius-s: 6px;
+      --radius-m: 10px;
+      --max-w: 1240px;
+      --nav-h: 78px;
+
+      --section-y: 72px;
+      --card-pad: 32px;
+      --card-gap: 24px;
+
+      --font-head: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+      --grid-pattern:
+        linear-gradient(to right, rgba(16, 27, 44, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 27, 44, 0.03) 1px, transparent 1px);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+      overflow-x: hidden;
+    }
+
+    html:has(.nav-links.open) {
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-head);
+      font-size: 16px;
+      color: var(--ink-soft);
+      background-color: var(--paper-alt);
+      background-image: var(--grid-pattern);
+      background-size: 32px 32px;
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      outline: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ─── SKIP LINK ─────────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--navy);
+      color: var(--orange);
+      padding: 10px 16px;
+      z-index: 999;
+      border-radius: var(--radius-s);
+      font-weight: 600;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* ─── UTILITIES ─────────────────────────────────────────────── */
+    .container {
+      width: min(100% - 48px, var(--max-w));
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-head);
+      color: var(--ink);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h1,
+    h2 {
+      text-wrap: balance;
+    }
+
+    .kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ─── BUTTONS ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 26px;
+      border-radius: var(--radius-s);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        color 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2.25;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--orange-dark);
+      box-shadow: 0 8px 24px -6px rgba(255, 153, 0, 0.4);
+    }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--paper-alt);
+      box-shadow: 0 8px 20px -6px rgba(16, 27, 44, 0.12);
+    }
+
+    .btn-whatsapp {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-whatsapp .wa-logo {
+      width: 20px;
+      height: 20px;
+      color: #25D366;
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      border-color: #25D366;
+      background: #F3FCF6;
+      box-shadow: 0 8px 20px -8px rgba(37, 211, 102, 0.35);
+    }
+
+    /* ─── NAVBAR ────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(16, 27, 44, 0.08);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .scroll-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+      width: 0%;
+      z-index: 101;
+      transition: width 0.1s linear;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 30px -10px rgba(15, 27, 42, 0.12);
+      border-bottom-color: rgba(16, 27, 44, 0.1);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-lj img {
+      height: 36px;
+      width: 36px;
+      object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--line-strong);
+    }
+
+    .brand-aws-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border: 1px solid rgba(16, 27, 44, 0.12);
+      border-radius: 6px;
+      height: 44px;
+      padding: 3px 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand:hover .brand-aws-block {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(16, 27, 44, 0.14);
+    }
+
+    .brand-aws-block img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-text-group .b-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .brand-text-group .b-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 9px 16px;
+      border-radius: var(--radius-s);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: var(--paper-alt);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a.active {
+      color: var(--navy);
+      font-weight: 600;
+      background: rgba(255, 153, 0, 0.12);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--radius-s);
+      flex-shrink: 0;
+    }
+
+    .menu-toggle:hover {
+      background: var(--paper-alt);
+    }
+
+    .menu-toggle svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .hamburger-line {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+      transform-origin: 12px 12px;
+    }
+
+    .menu-toggle.open .line-top {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle.open .line-mid {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .menu-toggle.open .line-bot {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* ─── HERO BANNER ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #0A111F;
+      color: #FFF;
+      padding: calc(var(--nav-h) + 56px) 0 112px;
+    }
+
+    .hero-bg,
+    .hero-bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-bg img {
+      object-fit: cover;
+      object-position: center 45%;
+      max-width: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10, 17, 31, 0.95) 0%, rgba(10, 17, 31, 0.86) 52%, rgba(10, 17, 31, 0.56) 100%),
+        linear-gradient(0deg, rgba(10, 17, 31, 0.92) 0%, rgba(10, 17, 31, 0.2) 55%);
+      pointer-events: none;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      animation: fade-up 0.65s ease both;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-announce {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      margin-bottom: 22px;
+      padding: 5px 16px 5px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 17, 31, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF;
+      font-size: 0.88rem;
+    }
+
+    .hero-announce-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero-announce-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--navy);
+      animation: heroAnnouncePulse 2s infinite;
+    }
+
+    @keyframes heroAnnouncePulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(35, 47, 62, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 6px rgba(35, 47, 62, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(35, 47, 62, 0);
+      }
+    }
+
+    .hero-announce-text {
+      color: #C9D3E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-announce-text b {
+      color: #FFF;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      color: #FFF;
+      font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .hl {
+      color: var(--orange);
+    }
+
+    .hero .lead {
+      color: #C9D3E1;
+      font-size: 1.08rem;
+      max-width: 60ch;
+      margin-bottom: 26px;
+      line-height: 1.65;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: var(--radius-s);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #E2E8F0;
+    }
+
+    .hero-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* ─── MAIN FEEDBACK WORKSPACE ───────────────────────────────── */
+    .feedback-section {
+      position: relative;
+      z-index: 2;
+      margin-top: -64px;
+      padding-bottom: var(--section-y);
+    }
+
+    .feedback-layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ─── EVENT SIDEBAR TICKET CARD (matches .next-card) ────────── */
+    .event-aside {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+      border-radius: 16px;
+      overflow: hidden;
+      color: #FFF;
+      background:
+        radial-gradient(90% 120% at 100% 0%, rgba(255, 153, 0, 0.18) 0%, rgba(255, 153, 0, 0) 58%),
+        radial-gradient(60% 90% at 0% 100%, rgba(0, 115, 187, 0.22) 0%, rgba(0, 115, 187, 0) 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(145deg, #1A2740 0%, #0E1828 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 48px -16px rgba(10, 17, 31, 0.35);
+    }
+
+    .event-aside::before {
+      content: "";
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 153, 0, 0.1) 100%);
+    }
+
+    .aside-body {
+      padding: 24px;
+    }
+
+    .aside-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 153, 0, 0.14);
+      border: 1px solid rgba(255, 153, 0, 0.38);
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .aside-title {
+      color: #FFF;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .aside-title .hl {
+      color: var(--orange);
+    }
+
+    .aside-sub {
+      color: #B4C0D2;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .aside-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+      margin-bottom: 20px;
+    }
+
+    .aside-meta li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.88rem;
+      color: #DDE5F0;
+    }
+
+    .aside-meta svg {
+      width: 17px;
+      height: 17px;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .aside-meta small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #8D9BB0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .aside-meta b {
+      font-weight: 600;
+      color: #FFF;
+    }
+
+    /* Live survey completion meter */
+    .progress-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #C9D3E1;
+      margin-bottom: 9px;
+    }
+
+    .progress-head strong {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--orange), #FFB84D);
+      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .aside-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #94A3B8;
+      line-height: 1.5;
+    }
+
+    /* ─── FORM CARD ─────────────────────────────────────────────── */
+    .form-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 20px 44px -18px rgba(15, 27, 42, 0.14);
+      overflow: hidden;
+    }
+
+    .form-card-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--blue) 100%);
+    }
+
+    .form-card-inner {
+      padding: clamp(24px, 4vw, 40px);
+    }
+
+    .form-header {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .form-header h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .req-legend {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: var(--radius-s);
+      white-space: nowrap;
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    /* ─── QUESTION BLOCKS ───────────────────────────────────────── */
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .q-block {
+      padding: 22px;
+      border-radius: var(--radius-m);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .q-block:focus-within {
+      border-color: rgba(0, 115, 187, 0.45);
+      box-shadow: 0 6px 20px -10px rgba(0, 115, 187, 0.16);
+    }
+
+    .q-block.is-answered {
+      border-color: rgba(30, 158, 90, 0.32);
+    }
+
+    .q-block.has-error {
+      border-color: var(--danger);
+      background: #FFFBFB;
+      box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.08);
+    }
+
+    .q-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(0, 115, 187, 0.08);
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .q-optional {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--faint);
+      font-weight: 500;
+    }
+
+    .q-error {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--danger);
+    }
+
+    .q-block.has-error .q-error {
+      display: flex;
+    }
+
+    .q-error svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Text & Textarea inputs (matching .field input / textarea) */
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      background: var(--paper-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-s);
+      padding: 13px 15px;
+      color: var(--ink);
+      font-size: 0.96rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: var(--faint);
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      background: var(--paper);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 115, 187, 0.14);
+    }
+
+    .textarea-input {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ─── ROLE RADIO CARDS ──────────────────────────────────────── */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .role-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-s);
+      background: var(--paper-alt);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .role-option:hover {
+      border-color: var(--orange);
+      background: #FFFDF9;
+    }
+
+    .role-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .role-radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--line-strong);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .role-radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy);
+      transform: scale(0);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .role-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    .role-option:has(input:focus-visible) {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .role-option:has(input:checked) {
+      background: rgba(255, 153, 0, 0.08);
+      border-color: var(--orange);
+      box-shadow: 0 4px 14px -6px rgba(255, 153, 0, 0.35);
+    }
+
+    .role-option:has(input:checked) .role-radio-dot {
+      border-color: var(--orange);
+      background: var(--orange);
+    }
+
+    .role-option:has(input:checked) .role-radio-dot::after {
+      transform: scale(1);
+    }
+
+    .role-option:has(input:checked) .role-text {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ─── STAR RATING (1 to 5) ──────────────────────────────────── */
+    .star-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .star-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-s);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.18s ease;
+    }
+
+    .star-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .star-option svg {
+      width: 30px;
+      height: 30px;
+      fill: transparent;
+      stroke: var(--line-strong);
+      stroke-width: 1.75;
+      stroke-linejoin: round;
+      transition: fill 0.18s ease, stroke 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .star-option:hover {
+      background: rgba(255, 153, 0, 0.08);
+    }
+
+    .star-option:hover svg {
+      stroke: var(--orange);
+      transform: scale(1.08);
+    }
+
+    .star-option.is-active svg,
+    .star-option:has(input:checked) svg,
+    .star-option:has(~ .star-option input:checked) svg {
+      fill: var(--orange);
+      stroke: var(--orange-dark);
+    }
+
+    .star-option:has(input:focus-visible) {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .scale-anchors {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 260px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    /* ─── FORM SUBMIT BAR & STATUS ───────────────────────────────── */
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0 14px;
+      height: 50px;
+      border-radius: var(--radius-s);
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-clear:hover {
+      color: var(--ink);
+      background: var(--paper-alt);
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(35, 47, 62, 0.25);
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-s);
+      background: var(--danger-bg);
+      border: 1px solid rgba(217, 45, 32, 0.35);
+      color: #912018;
+      font-size: 0.9rem;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    .error-banner svg {
+      width: 20px;
+      height: 20px;
+      color: var(--danger);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .error-banner a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* ─── SUCCESS STATE ─────────────────────────────────────────── */
+    .success-panel {
+      display: none;
+      padding: 20px 8px;
+      text-align: center;
+      animation: fade-up 0.45s ease both;
+    }
+
+    .success-panel.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(30, 158, 90, 0.12);
+      border: 2px solid rgba(30, 158, 90, 0.35);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke-width: 2.5;
+    }
+
+    .success-panel h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 10px;
+    }
+
+    .success-panel .success-desc {
+      color: var(--muted);
+      max-width: 48ch;
+      margin: 0 auto 26px;
+      font-size: 1rem;
+    }
+
+    .summary-box {
+      text-align: left;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+      padding: 18px 20px;
+    }
+
+    .summary-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .summary-stat {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-s);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .summary-stat small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .summary-stat b {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .summary-stat b span {
+      color: var(--orange-dark);
+    }
+
+    .summary-meta {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ─── FOOTER (exact match to ljawswebsite.github.io) ────────── */
+    .footer {
+      position: relative;
+      background: linear-gradient(to bottom, var(--navy) 0%, #050a14 100%);
+      padding-top: 72px;
+      color: #AEB9C9;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .footer-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+      opacity: 0.5;
+      box-shadow: 0 0 20px 2px var(--orange);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+
+    .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .footer-brand-logos img.footer-lj-logo {
+      height: 42px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      background: #FFF;
+      padding: 6px 14px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-divider {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-aws-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      height: 42px;
+      padding: 4px 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .footer-aws-block img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-brand-name {
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFF;
+      font-size: 1.1rem;
+    }
+
+    .footer-brand-name span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.95rem;
+      color: #8C9BAB;
+      line-height: 1.6;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      max-width: 46ch;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      color: #AEB9C9;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .footer-social-icons a svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-social-icons a:hover {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(255, 153, 0, 0.3);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFF;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: #8C9BAB;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .footer-links a::before {
+      content: "›";
+      color: var(--orange);
+      margin-right: 8px;
+      font-size: 1.2rem;
+      line-height: 1;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #FFF;
+      transform: translateX(4px);
+    }
+
+    .footer-links a:hover::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .footer-address {
+      display: flex;
+      gap: 12px;
+      font-style: normal;
+      color: #8C9BAB;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      transition: color 0.2s ease;
+    }
+
+    .footer-address svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--orange);
+      margin-top: 2px;
+    }
+
+    .footer-address-link:hover .footer-address {
+      color: var(--paper);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      color: #7B8AA0;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .feedback-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .event-aside {
+        position: static;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 32px;
+      }
+
+      .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+
+      .footer-col-location {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-cta .btn {
+        display: none;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 20px 16px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 20px 40px -10px rgba(15, 27, 42, 0.15);
+        transform: translateY(-12px);
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+        z-index: 99;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        visibility: visible;
+      }
+
+      .nav-links a {
+        padding: 12px 16px;
+        font-size: 1.02rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-h: 68px;
+        --section-y: 56px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--max-w));
+      }
+
+      .hero {
+        padding: calc(var(--nav-h) + 36px) 0 92px;
+      }
+
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-aws-block {
+        height: 36px;
+      }
+
+      .brand-divider,
+      .brand-lj {
+        display: none;
+      }
+
+      .q-block {
+        padding: 16px;
+      }
+
+      .star-row {
+        gap: 6px;
+      }
+
+      .star-option {
+        width: 40px;
+        height: 40px;
+      }
+
+      .form-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-actions {
+        width: 100%;
+      }
+
+      .form-actions .btn-primary {
+        flex: 1;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#feedback-form">Skip to feedback form</a>
+
+  <!-- ═══ NAVBAR ══════════════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <nav class="nav-inner container" aria-label="Primary navigation">
+      <a class="brand" href="https://ljawswebsite.github.io/" aria-label="AWS SBG LJIET home">
+        <div class="brand-lj">
+          <img src="images/LJIET_LOGO.png"
+            onerror="this.onerror=null;this.src='https://ljawswebsite.github.io/images/LJIET_LOGO.png';"
+            alt="LJIET shield logo" width="36" height="36">
+        </div>
+        <div class="brand-divider"></div>
+        <div class="brand-aws-block">
+          <img src="images/aws-sbg-logo.jpg"
+            alt="AWS Student Builder Group - Lok Jagruti Institute of Engineering and Technology, Ahmedabad"
+            width="1040" height="443">
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#feedback-form" class="active">Event Feedback</a>
+      </div>
+
+      <div class="nav-cta">
+        <a class="btn btn-primary"
+          href="https://www.meetup.com/aws-sbg-at-lj-institute-of-engineering-and-technology/"
+          target="_blank" rel="noopener noreferrer">Join on Meetup</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6" class="hamburger-line line-top"></line>
+            <line x1="4" y1="12" x2="20" y2="12" class="hamburger-line line-mid"></line>
+            <line x1="4" y1="18" x2="20" y2="18" class="hamburger-line line-bot"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ── HERO ──────────────────────────────────────────────── -->
+    <section class="hero" aria-label="Event feedback header">
+      <picture class="hero-bg" aria-hidden="true">
+        <source media="(max-width: 600px)" srcset="images/hero-crowd-mobile.webp">
+        <img src="images/hero-crowd.webp"
+          onerror="this.onerror=null;this.src='https://ljawswebsite.github.io/images/hero-crowd.webp';" alt=""
+          width="1920" height="1079" fetchpriority="high" decoding="async">
+      </picture>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-announce">
+            <span class="hero-announce-tag">
+              <span class="hero-announce-dot" aria-hidden="true"></span>
+              <span>CloudCraft Survey</span>
+            </span>
+            <span class="hero-announce-text"><b>AWS Hands-On Workshop</b> &middot; Event feedback</span>
+          </div>
+
+          <h1>Event <span class="hl">feedback.</span></h1>
+          <p class="lead">
+            Thank you for participating in our event. We hope you had as much fun attending as we did organizing it.
+            We want to hear your feedback so we can keep improving our logistics and content.
+          </p>
+
+          <div class="hero-pills">
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>
+              Your answers will be anonymous
+            </span>
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Takes less than 1 minute
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEEDBACK FORM WORKSPACE ───────────────────────────── -->
+    <section class="feedback-section" id="feedback-form" aria-label="CloudCraft Event Feedback Form">
+      <div class="container">
+        <div class="feedback-layout">
+
+          <!-- Left: Ticket-style CloudCraft event card -->
+          <aside class="event-aside" aria-label="Event summary">
+            <div class="aside-body">
+              <span class="aside-tag">Session 04 &middot; On Campus</span>
+              <h2 class="aside-title">CloudCraft <span class="hl">AWS Workshop</span></h2>
+              <p class="aside-sub">Hands-on AWS lab covering EC2, S3, IAM, and serverless Lambda functions at LJ University.</p>
+
+              <ul class="aside-meta">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  <div><small>Date</small><b>Sun, 20 Dec 2026</b></div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <div><small>Speaker</small><b>Krutarth Rindani</b></div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div><small>Venue</small><b>LJ University (LJIET)</b></div>
+                </li>
+              </ul>
+
+              <div class="progress-box" aria-live="polite">
+                <div class="progress-head">
+                  <span>Completion</span>
+                  <strong id="progressLabel">0 / 5 required</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+
+              <p class="aside-note">
+                Responses are sent directly to our AWS SBG LJIET feedback form to help shape upcoming workshops and bootcamps.
+              </p>
+            </div>
+          </aside>
+
+          <!-- Right: Interactive Form Card -->
+          <div class="form-card">
+            <div class="form-card-bar"></div>
+            <div class="form-card-inner">
+
+              <div id="formContainer">
+                <div class="form-header">
+                  <div>
+                    <span class="kicker">// Quick Survey</span>
+                    <h2>Share your experience</h2>
+                    <p>Please fill this quick survey and let us know your thoughts.</p>
+                  </div>
+                  <span class="req-legend"><span class="req-star">*</span> Required</span>
+                </div>
+
+                <form id="googleFeedbackForm" class="feedback-form" novalidate>
+                  <!-- Error banner for network failures -->
+                  <div class="error-banner" id="networkErrorBanner" role="alert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="8" x2="12" y2="12" />
+                      <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    <div>
+                      <strong>Could not submit right now.</strong> Please check your internet connection and try again, or
+                      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf5imxqwQTKGaBznV_Cw64UTUHLCGvLEa2EV9L91N0F4vg-Zg/viewform"
+                        target="_blank" rel="noopener noreferrer">open the Google Form directly</a>.
+                    </div>
+                  </div>
+
+                  <!-- Q1: Name (entry.1747016377, required) -->
+                  <div class="q-block" data-q="name">
+                    <div class="q-label-row">
+                      <label class="q-title" for="field-name">
+                        <span class="q-num">01</span>
+                        <span>Name<span class="req-star" aria-hidden="true">*</span></span>
+                      </label>
+                    </div>
+                    <input class="text-input" type="text" id="field-name" name="entry.1747016377"
+                      placeholder="Your full name" autocomplete="name" required>
+                    <p class="q-error" id="err-name" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      Please enter your name.
+                    </p>
+                  </div>
+
+                  <!-- Q2: I attended as a (entry.1666739359, required) -->
+                  <div class="q-block" data-q="role">
+                    <div class="q-label-row">
+                      <span class="q-title" id="label-role">
+                        <span class="q-num">02</span>
+                        <span>I attended as a<span class="req-star" aria-hidden="true">*</span></span>
+                      </span>
+                    </div>
+                    <div class="role-grid" role="radiogroup" aria-labelledby="label-role">
+                      <label class="role-option">
+                        <input type="radio" name="entry.1666739359" value="Student" required>
+                        <span class="role-radio-dot" aria-hidden="true"></span>
+                        <span class="role-text">Student</span>
+                      </label>
+                      <label class="role-option">
+                        <input type="radio" name="entry.1666739359" value="Director / Institutional Leader">
+                        <span class="role-radio-dot" aria-hidden="true"></span>
+                        <span class="role-text">Director / Institutional Leader</span>
+                      </label>
+                      <label class="role-option">
+                        <input type="radio" name="entry.1666739359" value="Faculty / Academic Professional">
+                        <span class="role-radio-dot" aria-hidden="true"></span>
+                        <span class="role-text">Faculty / Academic Professional</span>
+                      </label>
+                      <label class="role-option">
+                        <input type="radio" name="entry.1666739359" value="Industry Professional">
+                        <span class="role-radio-dot" aria-hidden="true"></span>
+                        <span class="role-text">Industry Professional</span>
+                      </label>
+                      <label class="role-option">
+                        <input type="radio" name="entry.1666739359" value="Entrepreneur / Founder">
+                        <span class="role-radio-dot" aria-hidden="true"></span>
+                        <span class="role-text">Entrepreneur / Founder</span>
+                      </label>
+                      <label class="role-option">
+                        <input type="radio" name="entry.1666739359" value="Other">
+                        <span class="role-radio-dot" aria-hidden="true"></span>
+                        <span class="role-text">Other</span>
+                      </label>
+                    </div>
+                    <p class="q-error" id="err-role" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      Please select how you attended the event.
+                    </p>
+                  </div>
+
+                  <!-- Q3: Rate our Event (entry.305553560, required, 1-5) -->
+                  <div class="q-block" data-q="rateEvent">
+                    <div class="q-label-row">
+                      <span class="q-title" id="label-rateEvent">
+                        <span class="q-num">03</span>
+                        <span>How Was Your Event Experience?<span class="req-star" aria-hidden="true">*</span></span>
+                      </span>
+                    </div>
+                    <div class="star-wrap">
+                      <div class="star-row" role="radiogroup" aria-labelledby="label-rateEvent">
+                        <label class="star-option" aria-label="1 star">
+                          <input type="radio" name="entry.305553560" value="1" required>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="2 stars">
+                          <input type="radio" name="entry.305553560" value="2">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="3 stars">
+                          <input type="radio" name="entry.305553560" value="3">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="4 stars">
+                          <input type="radio" name="entry.305553560" value="4">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="5 stars">
+                          <input type="radio" name="entry.305553560" value="5">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                      </div>
+                    </div>
+                    <p class="q-error" id="err-rateEvent" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      Please rate our event.
+                    </p>
+                  </div>
+
+                  <!-- Q4: Rate our Speaker (entry.1288146196, required, 1-5) -->
+                  <div class="q-block" data-q="rateSpeaker">
+                    <div class="q-label-row">
+                      <span class="q-title" id="label-rateSpeaker">
+                        <span class="q-num">04</span>
+                        <span>How Would You Rate Our Speaker?<span class="req-star" aria-hidden="true">*</span></span>
+                      </span>
+                    </div>
+                    <div class="star-wrap">
+                      <div class="star-row" role="radiogroup" aria-labelledby="label-rateSpeaker">
+                        <label class="star-option" aria-label="1 star">
+                          <input type="radio" name="entry.1288146196" value="1" required>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="2 stars">
+                          <input type="radio" name="entry.1288146196" value="2">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="3 stars">
+                          <input type="radio" name="entry.1288146196" value="3">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="4 stars">
+                          <input type="radio" name="entry.1288146196" value="4">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="5 stars">
+                          <input type="radio" name="entry.1288146196" value="5">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                      </div>
+                    </div>
+                    <p class="q-error" id="err-rateSpeaker" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      Please rate our speaker.
+                    </p>
+                  </div>
+
+                  <!-- Q5: Rate our Team (entry.972707718, required, 1-5) -->
+                  <div class="q-block" data-q="rateTeam">
+                    <div class="q-label-row">
+                      <span class="q-title" id="label-rateTeam">
+                        <span class="q-num">05</span>
+                        <span>How Would You Rate Our Team?<span class="req-star" aria-hidden="true">*</span></span>
+                      </span>
+                    </div>
+                    <div class="star-wrap">
+                      <div class="star-row" role="radiogroup" aria-labelledby="label-rateTeam">
+                        <label class="star-option" aria-label="1 star">
+                          <input type="radio" name="entry.972707718" value="1" required>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="2 stars">
+                          <input type="radio" name="entry.972707718" value="2">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="3 stars">
+                          <input type="radio" name="entry.972707718" value="3">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="4 stars">
+                          <input type="radio" name="entry.972707718" value="4">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                        <label class="star-option" aria-label="5 stars">
+                          <input type="radio" name="entry.972707718" value="5">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </label>
+                      </div>
+                    </div>
+                    <p class="q-error" id="err-rateTeam" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      Please rate our team.
+                    </p>
+                  </div>
+
+                  <!-- Q6: Comment (entry.1223500353, optional) -->
+                  <div class="q-block" data-q="comment">
+                    <div class="q-label-row">
+                      <label class="q-title" for="field-comment">
+                        <span class="q-num">06</span>
+                        <span>Comment</span>
+                      </label>
+                      <span class="q-optional">Optional</span>
+                    </div>
+                    <textarea class="textarea-input" id="field-comment" name="entry.1223500353" rows="4"
+                      placeholder="Tell us what you loved and what we can make even better next time!"></textarea>
+                  </div>
+
+                  <!-- Form Footer & Submit -->
+                  <div class="form-footer">
+                    <div class="form-actions">
+                      <button type="button" class="btn-clear" id="clearFormBtn">Clear form</button>
+                      <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span>Submit Feedback</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                          stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14M13 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Confirmation Screen -->
+              <div class="success-panel" id="successPanel" aria-live="polite">
+                <div class="success-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <h2>Thank you for your feedback!</h2>
+                <p class="success-desc">
+                  Your response for <strong>CloudCraft</strong> has been recorded. We appreciate you helping AWS Student
+                  Builder Group LJIET make every session better.
+                </p>
+
+                <div class="summary-box" id="submissionSummary"></div>
+
+                <div class="success-actions">
+                  <button type="button" class="btn btn-primary" id="submitAnotherBtn">Submit another response</button>
+                  <a class="btn btn-outline" href="https://ljawswebsite.github.io/">Back to AWS SBG LJIET</a>
+                  <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/KSJYR4fgJ4i4Y0VX1bzNOx" target="_blank"
+                    rel="noopener noreferrer">
+                    <svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor"
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                    </svg>
+                    Join WhatsApp
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ══════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-logos">
+            <img class="footer-lj-logo" src="images/lj.png"
+              onerror="this.onerror=null;this.src='https://ljawswebsite.github.io/images/lj.png';"
+              alt="Lok Jagruti Kendra University logo" width="189" height="34" loading="lazy">
+            <div class="footer-divider"></div>
+            <div class="footer-aws-block">
+              <img src="images/aws-sbg-logo.jpg"
+                alt="AWS Student Builder Group - Lok Jagruti Institute of Engineering and Technology, Ahmedabad"
+                width="1040" height="443" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="footer-brand-name">
+            AWS Student Builder Group
+            <span>LJIET Chapter</span>
+          </div>
+          <p class="footer-brand-desc">A student developer community at LJ Institute of Engineering &amp; Technology,
+            focused on practical cloud training, certifications, and hands-on software building.</p>
+          <div class="footer-social-icons">
+            <a href="https://www.linkedin.com/company/aws-student-builder-group-at-ljiet/posts/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/aws.sbg_lj" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="https://chat.whatsapp.com/KSJYR4fgJ4i4Y0VX1bzNOx" target="_blank" rel="noopener noreferrer"
+              aria-label="WhatsApp community">
+              <svg class="wa-logo" viewBox="0 0 24 24">
+                <path fill="currentColor" stroke="none"
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col footer-col-nav">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="https://ljawswebsite.github.io/#events">Past sessions</a></li>
+            <li><a href="https://ljawswebsite.github.io/#speakers">Speakers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-nav">
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://ljawswebsite.github.io/#gallery">Gallery</a></li>
+            <li><a href="https://ljawswebsite.github.io/#team">Team</a></li>
+            <li><a href="https://ljawswebsite.github.io/#join">Join us</a></li>
+            <li><a href="https://ljawswebsite.github.io/#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-location">
+          <h4>Location</h4>
+          <a href="https://maps.app.goo.gl/pAU9sUghX5FwtEg86" target="_blank" rel="noopener noreferrer"
+            class="footer-address-link">
+            <address class="footer-address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>
+                LJ Institute of Engineering and Technology,<br>
+                TTEC Rd, Makarba,<br>
+                Sarkhej-Okaf, Ahmedabad,<br>
+                Gujarat 382210
+              </span>
+            </address>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="fb-left">
+          &copy; 2026 AWS Student Builder Group, LJIET Chapter. All rights reserved.
+        </div>
+        <div class="fb-right">
+          Built for students, faculty, sponsors, and future cloud leaders.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ─── NAVBAR SCROLL & MOBILE MENU ─────────────────────────── */
+      const navbar = document.getElementById('navbar');
+      const scrollProgress = document.getElementById('scrollProgress');
+      const navLinks = document.getElementById('navLinks');
+      const menuToggle = document.getElementById('menuToggle');
+
+      const updateScrollState = () => {
+        const scrollY = window.scrollY;
+        navbar.classList.toggle('scrolled', scrollY > 15);
+        if (scrollProgress) {
+          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = totalHeight > 0 ? (scrollY / totalHeight) * 100 : 0;
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        }
+      };
+      updateScrollState();
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+
+      const toggleMenu = (forceClose = false) => {
+        if (!navLinks || !menuToggle) return;
+        const shouldClose = forceClose || navLinks.classList.contains('open');
+        navLinks.classList.toggle('open', !shouldClose);
+        menuToggle.classList.toggle('open', !shouldClose);
+        menuToggle.setAttribute('aria-expanded', String(!shouldClose));
+      };
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleMenu();
+        });
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleMenu(true);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navLinks && navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+          toggleMenu(true);
+        }
+      });
+
+      /* ─── GOOGLE FORM BACKEND INTEGRATION ─────────────────────── */
+      const GOOGLE_FORM_ACTION =
+        'https://docs.google.com/forms/d/e/1FAIpQLSf5imxqwQTKGaBznV_Cw64UTUHLCGvLEa2EV9L91N0F4vg-Zg/formResponse';
+
+      const form = document.getElementById('googleFeedbackForm');
+      const formContainer = document.getElementById('formContainer');
+      const successPanel = document.getElementById('successPanel');
+      const submissionSummary = document.getElementById('submissionSummary');
+      const networkErrorBanner = document.getElementById('networkErrorBanner');
+      const submitBtn = document.getElementById('submitBtn');
+      const clearFormBtn = document.getElementById('clearFormBtn');
+      const submitAnotherBtn = document.getElementById('submitAnotherBtn');
+      const progressLabel = document.getElementById('progressLabel');
+      const progressFill = document.getElementById('progressFill');
+      const nameInput = document.getElementById('field-name');
+      const commentInput = document.getElementById('field-comment');
+
+      const requiredGroups = [
+        {
+          key: 'name',
+          entry: 'entry.1747016377',
+          getValue: () => nameInput.value.trim(),
+          focusEl: nameInput
+        },
+        {
+          key: 'role',
+          entry: 'entry.1666739359',
+          getValue: () => form.querySelector('input[name="entry.1666739359"]:checked')?.value || '',
+          focusEl: form.querySelector('input[name="entry.1666739359"]')
+        },
+        {
+          key: 'rateEvent',
+          entry: 'entry.305553560',
+          getValue: () => form.querySelector('input[name="entry.305553560"]:checked')?.value || '',
+          focusEl: form.querySelector('input[name="entry.305553560"]')
+        },
+        {
+          key: 'rateSpeaker',
+          entry: 'entry.1288146196',
+          getValue: () => form.querySelector('input[name="entry.1288146196"]:checked')?.value || '',
+          focusEl: form.querySelector('input[name="entry.1288146196"]')
+        },
+        {
+          key: 'rateTeam',
+          entry: 'entry.972707718',
+          getValue: () => form.querySelector('input[name="entry.972707718"]:checked')?.value || '',
+          focusEl: form.querySelector('input[name="entry.972707718"]')
+        }
+      ];
+
+      const updateProgress = () => {
+        let answered = 0;
+        requiredGroups.forEach(({ key, getValue }) => {
+          const block = form.querySelector(`.q-block[data-q="${key}"]`);
+          const ok = Boolean(getValue());
+          if (ok) answered += 1;
+          if (block) {
+            block.classList.toggle('is-answered', ok);
+            if (ok) block.classList.remove('has-error');
+          }
+        });
+        const pct = Math.round((answered / requiredGroups.length) * 100);
+        progressLabel.textContent = `${answered} / ${requiredGroups.length} required`;
+        progressFill.style.width = `${pct}%`;
+      };
+
+      /* ─── STAR RATING INTERACTION ─────────────────────────────── */
+      const syncStarRows = () => {
+        form.querySelectorAll('.star-row').forEach((row) => {
+          const checked = row.querySelector('input[type="radio"]:checked');
+          const selectedVal = checked ? Number(checked.value) : 0;
+          row.querySelectorAll('.star-option').forEach((opt, idx) => {
+            opt.classList.toggle('is-active', idx + 1 <= selectedVal);
+          });
+        });
+      };
+
+      form.querySelectorAll('.star-option input[type="radio"]').forEach((input) => {
+        input.addEventListener('click', () => {
+          syncStarRows();
+          updateProgress();
+        });
+      });
+
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', () => {
+        syncStarRows();
+        updateProgress();
+      });
+      syncStarRows();
+      updateProgress();
+
+      const escapeHtml = (str) =>
+        str.replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+
+      const renderSummary = (values) => {
+        const commentLine = values.comment
+          ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:0.84rem;color:var(--muted);"><strong>Comment:</strong> ${escapeHtml(values.comment)}</div>`
+          : '';
+
+        submissionSummary.innerHTML = `
+          <div class="summary-box-title">Submitted Response</div>
+          <div class="summary-grid">
+            <div class="summary-stat"><small>Event</small><b>${escapeHtml(values.rateEvent)} <span>/ 5</span></b></div>
+            <div class="summary-stat"><small>Speaker</small><b>${escapeHtml(values.rateSpeaker)} <span>/ 5</span></b></div>
+            <div class="summary-stat"><small>Team</small><b>${escapeHtml(values.rateTeam)} <span>/ 5</span></b></div>
+          </div>
+          <div class="summary-meta">
+            <span><strong>Name:</strong> ${escapeHtml(values.name)}</span>
+            <span><strong>Attended as:</strong> ${escapeHtml(values.role)}</span>
+          </div>
+          ${commentLine}
+        `;
+      };
+
+      const resetSurvey = () => {
+        form.reset();
+        form.querySelectorAll('.q-block').forEach((b) => b.classList.remove('has-error', 'is-answered'));
+        form.querySelectorAll('.star-option').forEach((o) => o.classList.remove('is-active'));
+        networkErrorBanner.classList.remove('visible');
+        updateProgress();
+      };
+
+      clearFormBtn.addEventListener('click', () => {
+        resetSurvey();
+        nameInput.focus();
+      });
+
+      submitAnotherBtn.addEventListener('click', () => {
+        resetSurvey();
+        successPanel.classList.remove('visible');
+        formContainer.style.display = 'block';
+        document.getElementById('feedback-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      let isSubmitting = false;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        networkErrorBanner.classList.remove('visible');
+
+        let firstInvalid = null;
+        const values = {};
+
+        requiredGroups.forEach((group) => {
+          const val = group.getValue();
+          const block = form.querySelector(`.q-block[data-q="${group.key}"]`);
+          if (!val) {
+            block.classList.add('has-error');
+            if (!firstInvalid) firstInvalid = { block, focusEl: group.focusEl };
+          } else {
+            block.classList.remove('has-error');
+            values[group.key] = val;
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (firstInvalid.focusEl) firstInvalid.focusEl.focus({ preventScroll: true });
+          return;
+        }
+
+        values.comment = commentInput.value.trim();
+
+        const payload = new URLSearchParams();
+        payload.append('entry.1747016377', values.name);
+        payload.append('entry.1666739359', values.role);
+        payload.append('entry.305553560', values.rateEvent);
+        payload.append('entry.1288146196', values.rateSpeaker);
+        payload.append('entry.972707718', values.rateTeam);
+        if (values.comment) {
+          payload.append('entry.1223500353', values.comment);
+        }
+        payload.append('fvv', '1');
+        payload.append('pageHistory', '0');
+
+        isSubmitting = true;
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Submitting...</span>';
+
+        try {
+          await fetch(GOOGLE_FORM_ACTION, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body: payload.toString()
+          });
+
+          renderSummary(values);
+          formContainer.style.display = 'none';
+          successPanel.classList.add('visible');
+          document.getElementById('feedback-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+          networkErrorBanner.classList.add('visible');
+          networkErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
