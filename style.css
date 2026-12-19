@@ -3352,10 +3352,7 @@ p {
   }
 
   .brand-aws-block {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border-radius: 50%;
+    height: 36px;
   }
 
   .brand-aws-block img {
@@ -3442,10 +3439,7 @@ p {
   }
 
   .brand-aws-block {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border-radius: 50%;
+    height: 36px;
   }
 
   .brand-aws-block img {
